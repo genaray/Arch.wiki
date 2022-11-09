@@ -45,3 +45,21 @@ public class Game {
     }
 }
 ```
+
+# Whats next ? 
+
+Just start with the quickstart guide to get an first insight into the API, from there you can freely decide where to move next :) 
+- https://github.com/genaray/Arch/wiki/Quickstart
+- https://github.com/genaray/Arch/wiki/Performance-tipps
+- https://github.com/genaray/Arch/wiki/Advanced-usage
+
+# Roadmap
+
+Theres still a lot to come ! 
+https://github.com/users/genaray/projects/1
+
+- Multithreaded Queries
+- Pooled JobScheduler
+- Structural changes
+- Templates
+...
