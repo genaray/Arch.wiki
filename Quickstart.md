@@ -1,15 +1,13 @@
-# Quickstart
-
 I bet you dont wanna read tons of documentations, theory and other boring stuff right ?  
 Lets just ignore all that deep knowledge and jump in directly.
 
-## ECS
+# ECS
 
 Entity Component System (ECS) is a software architectural pattern mostly used for the representation of game world objects or data oriented design in general. An ECS comprises entities composed from components of data, with systems or queries which operate on entities' components.  
 
 ECS follows the principle of composition over inheritance, meaning that every entity is defined not by a type hierarchy, but by the components that are associated with it.
 
-## World
+# World
 
 The world acts as a management class for all its entities, it contains methods to create, destroy and query them and handles all the internal mechanics.  
 Therefore it is the most important class, you will use the world heavily.  
@@ -24,7 +22,7 @@ World.Destroy(world);
 
 There can be up to 255 worlds in total. 
 
-## Entity
+# Entity
 
 A entity represents your game entity.   
 It is a simple struct with some metadata acting as a key to acess and manage its components.  
@@ -48,7 +46,7 @@ var entity = world.Create(archetype);
 world.Destroy(in entity);
 ```
 
-## Component
+# Component
 
 Components are data assigned to your entity. With them you define how an entity looks and behaves, they basically define the gamelogic with pure data.   
 Its recommended to use struct components since they offer better speed. 
@@ -81,7 +79,7 @@ if(entity.Has<Position>())                        // Make sure that entity has a
     entity.Set(new Position{ x = 10, y = 10 };    // Replaces the old position 
 ```
 
-## System aka. Query
+# System aka. Query
 
 Queries aka. Systems are used to iterate over a set of entities to apply logic and behaviour based on their components. 
 
@@ -131,7 +129,7 @@ world.GetChunks(query, filteredChunks);                                 // Fills
 Archetype's and Chunk's are internal structures of the world and store entities with the same component types. You will mostly never use them directly, therefore more on them later. 
 
 
-## Outlook
+# Outlook
 
 This is all you need to know, with this little knowledge you are already able to bring your worlds to life.  
 However, if you want to take a closer look at Arch and its internals... then you should proceed with the advanced usage. 
