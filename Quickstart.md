@@ -132,4 +132,7 @@ Archetype's and Chunk's are internal structures of the world and store entities 
 # Outlook
 
 This is all you need to know, with this little knowledge you are already able to bring your worlds to life.  
-However, if you want to take a closer look at Arch and its internals... then you should proceed with the advanced usage. 
+However, if you want to take a closer look at Arch and performance techniques : 
+
+- https://github.com/genaray/Arch/wiki/Performance-tipps
+- https://github.com/genaray/Arch/wiki/Advanced-usage
