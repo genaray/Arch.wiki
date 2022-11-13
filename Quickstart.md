@@ -113,6 +113,7 @@ Its also important to know that there are multiple different overloads to perfor
 
 ```csharp
 
+world.Query(in query);                                                   // Returns a query which can be iterated over manually
 world.Query(in query, entity => {});                                     // Passes the fitting entity
 world.Query(in query, (ref T1 t1, T2 t2, ...) => {})                     // Passes the defined components of the fitting entity, up to 10 components
 world.Query(in query, (in Entity en, ref T1 t1, ref T2 t2, ...) => {})   // Passed the fitting entity and its defined components, up to 10 components 
@@ -128,6 +129,32 @@ world.GetChunks(query, filteredChunks);                                 // Fills
 
 Archetype's and Chunk's are internal structures of the world and store entities with the same component types. You will mostly never use them directly, therefore more on them later. 
 
+# Enumerators
+
+There several high performance enumerators which can be used to ease the usage and to save a lot of code.
+
+```csharp
+
+foreach(ref var archetype in world){ /** LOGIC **/ }
+foreach(ref var chunk in archetype){ /** LOGIC **/ }
+
+foreach(ref var archetype in myQuery.GetArchetypeIterator()){ /** LOGIC **/ }  // Automatically loops over all archetypes fitting the query. 
+foreach(ref var chunk in myQuery.GetChunkIterator()){ /** LOGIC **/ }          // Automatically loops over all chunks fitting the query. 
+```
+
+If you do not want to use the high level queries you can make use of them. They are great to implement more lowlevel like iteration techniques over your entities and components.
+
+```csharp
+
+var myQuery = world.Query(in desc);
+foreach(ref var chunk in myQuery.GetChunkIterator()){
+   
+   var chunkSize = chunk.Size; // How many entities are in the chunk, used for iteration
+   var transforms = chunk.GetArray<Transform>();
+   var velocity = chunk.GetArray<Velocity>();
+   ...
+}
+```
 
 # Outlook
 
