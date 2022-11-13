@@ -95,7 +95,7 @@ for(var index = 0; index < 1000000; index++)    // Create additional 1 mil entit
 # Multithreading
 
 Still now fast enough ? You really want to simulate those million entities, dont you ? Well... i got your back !  
-Arch uses a selfwritten and alloc free [JobScheduler[(https://github.com/genaray/ZeroAllocJobScheduler) under the hood to dispatch your query logic to a bunch of worker threads. 
+Arch uses a selfwritten and alloc free [JobScheduler](https://github.com/genaray/ZeroAllocJobScheduler) under the hood to dispatch your query logic to a bunch of worker threads. 
 
 The easiest ways to make use of that multithreading are the `Parallel` Query overloads. The syntax is exactly the same as the normal Query methods you already know. 
 
