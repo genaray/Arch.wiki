@@ -93,4 +93,57 @@ for(var index = 0; index < 1000000; index++)    // Create additional 1 mil entit
 ```
 
 # Multithreading
-> Coming soon !
+
+Still now fast enough ? You really want to simulate those million entities, dont you ? Well... i got your back !  
+Arch uses a selfwritten and alloc free [JobScheduler[(https://github.com/genaray/ZeroAllocJobScheduler) under the hood to dispatch your query logic to a bunch of worker threads. 
+
+The easiest ways to make use of that multithreading are the `Parallel` Query overloads. The syntax is exactly the same as the normal Query methods you already know. 
+
+```csharp
+world.ParallelQuery(in query, ...);
+world.HPParallelQuery(in query, ...);
+world.HPEParallelQuery(in query, ...);
+```
+
+Therefore you can easily just rewrite your queries like this.
+
+```csharp
+world.Query(in query, (ref Transform t, ref Velocity v) => {
+   t.x += v.x;
+   t.y += v.y;
+});
+
+to
+
+world.ParallelQuery(in query, (ref Transform t, ref Velocity v) => {
+   t.x += v.x;
+   t.y += v.y;
+});
+```
+
+And thats all ! The rest is handled under the hood, however those calls are blocking the mainthread. A parallel query is being scheduled to a bunch of worker-threads and the call waits for all scheduled jobs to finish before proceeding with the next query. Since the jobs are processed by multiple worker-threads simultaneous its incredible fast. 
+
+An alternative to those highlevel queries is the `IChunkJob` interface which can be passed to an specific overload. This inlined interface is then called by each worker thread for the processed chunks and you can define the logic yourself.
+
+```csharp
+
+public struct VelocityUpdate : IChunkJob{
+
+   public void Execute(int index, ref Chunk chunk) {
+      
+      var size = chunk.Size;
+      var transforms = chunk.GetArray<Transform>();
+      var velocities = velocity.GetArray<Velocity>();
+
+      for(var index = 0; index < size; index++){
+
+         var transform = transforms[index];
+         ...
+      }
+   }
+}
+
+world.ParallelQuery(in query, new VelocityUpdate());
+```
+
+In multithreade environment you should NEVER modify the world, archetype or chunk structure. You should not add or remove entities... however its totally fine to update entities.
