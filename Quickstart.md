@@ -143,7 +143,7 @@ foreach(ref var archetype in myQuery.GetArchetypeIterator()){ /** LOGIC **/ }  /
 foreach(ref var chunk in myQuery.GetChunkIterator()){ /** LOGIC **/ }          // Automatically loops over all chunks fitting the query. 
 ```
 
-If you do not want to use the high level queries you can make use of them. They are great to implement more lowlevel like iteration techniques over your entities and components.
+If you do not want to use the high level queries you can make use of those enumerators. They are great to implement more lowlevel like iteration techniques over your entities and components.
 
 ```csharp
 
