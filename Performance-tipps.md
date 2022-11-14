@@ -94,7 +94,7 @@ for(var index = 0; index < 1000000; index++)    // Create additional 1 mil entit
 
 # Multithreading
 
-Still now fast enough ? You really want to simulate those million entities, dont you ? Well... i got your back !  
+Still not fast enough ? You really want to simulate those million entities, dont you ? Well... i got your back !  
 Arch uses a selfwritten and alloc free [JobScheduler](https://github.com/genaray/ZeroAllocJobScheduler) under the hood to dispatch your query logic to a bunch of worker threads. 
 
 Before you can use those features you need to create an instance of the `JobScheduler`, this creates an singleton which the `World` will use. 
@@ -153,4 +153,4 @@ public struct VelocityUpdate : IChunkJob{
 world.ParallelQuery(in query, new VelocityUpdate());
 ```
 
-In multithreade environment you should NEVER modify the world, archetype or chunk structure. You should not add or remove entities... however its totally fine to update entities.
+In multithreaded environment you should NEVER modify the world, archetype or chunk structure. You should not add or remove entities... however its totally fine to update entities.
