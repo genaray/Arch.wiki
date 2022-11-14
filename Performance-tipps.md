@@ -108,6 +108,9 @@ world.HPEParallelQuery(in query, ...);
 Therefore you can easily just rewrite your queries like this.
 
 ```csharp
+var jobScheduler = new JobScheduler.JobScheduler("WorkerThread");  // Is required to be initialized somewhere in your project
+jobScheduler.Dispose();  // Once you exit your game/app
+
 world.Query(in query, (ref Transform t, ref Velocity v) => {
    t.x += v.x;
    t.y += v.y;
