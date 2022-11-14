@@ -131,7 +131,8 @@ Archetype's and Chunk's are internal structures of the world and store entities 
 
 # Enumerators
 
-There several high performance enumerators which can be used to ease the usage and to save a lot of code.
+There several high performance enumerators which can be used to enumerate over various classes.  
+They might save you time and code. 
 
 ```csharp
 
