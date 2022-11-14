@@ -97,6 +97,13 @@ for(var index = 0; index < 1000000; index++)    // Create additional 1 mil entit
 Still now fast enough ? You really want to simulate those million entities, dont you ? Well... i got your back !  
 Arch uses a selfwritten and alloc free [JobScheduler](https://github.com/genaray/ZeroAllocJobScheduler) under the hood to dispatch your query logic to a bunch of worker threads. 
 
+Before you can use those features you need to create an instance of the `JobScheduler`, this creates an singleton which the `World` will use. 
+
+```csharp
+var jobScheduler = new JobScheduler.JobScheduler("WorkerThread", threadAmountOptional);  // Is required to be initialized somewhere in your project
+jobScheduler.Dispose();  // Once you exit your game/app
+```
+
 The easiest ways to make use of that multithreading are the `Parallel` Query overloads. The syntax is exactly the same as the normal Query methods you already know. 
 
 ```csharp
@@ -108,9 +115,6 @@ world.HPEParallelQuery(in query, ...);
 Therefore you can easily just rewrite your queries like this.
 
 ```csharp
-var jobScheduler = new JobScheduler.JobScheduler("WorkerThread");  // Is required to be initialized somewhere in your project
-jobScheduler.Dispose();  // Once you exit your game/app
-
 world.Query(in query, (ref Transform t, ref Velocity v) => {
    t.x += v.x;
    t.y += v.y;
