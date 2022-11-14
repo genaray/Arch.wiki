@@ -58,8 +58,9 @@ Just start with the quickstart guide to get an first insight into the API, from 
 Theres still a lot to come ! 
 https://github.com/users/genaray/projects/1
 
-- Multithreaded Queries
-- Pooled JobScheduler
 - Structural changes
 - Templates
+- Entity events
+- CommandBuffers
+- Systems
 ...
