@@ -2,6 +2,24 @@
 Arch provides several features for especially those cases.
 
 
+# Bulk adding
+
+Arch supports bulk adding of entities, this is incredible fast since it allows us to allocate enough space for a certain set of entities in one go. This reservation happens on top of the already existing entities in an archetype. You only need to reserve space once and than it will be filled later or sooner. 
+
+```csharp
+var archetype = new []{ typeof(Position), typeof(Velocity) };
+
+// Create 1k entities
+for(var index = 0; index < 1000; index++)
+    world.Create(archetype)
+
+world.Reserve(archetype, 1000000);              // Reserves space for additional 1mil entities
+for(var index = 0; index < 1000000; index++)    // Create additional 1 mil entities
+    world.Create(archetype)
+
+// In total there now 1mil and 1k entities in that certain archetype. 
+```
+
 # Highperformance Queries
 
 The default Query API is easy to use and still very fast, perfect for fast prototyping and the most features of your game. However sometimes you need even more power, thats where the highperformance queries kick in.
@@ -71,25 +89,6 @@ public struct VelocityUpdate : IForEachEntity<Position, Velocity> {
 }
 
 world.HPEQuery<VelocityUpdate, Position, Velocity>(in queryDescription);  // <- Requires HPEQuery instead of HPQuery
-```
-
-
-# Bulk adding
-
-Arch supports bulk adding of entities, this is incredible fast since it allows us to allocate enough space for a certain set of entities in one go. This reservation happens on top of the already existing entities in an archetype. You only need to reserve space once and than it will be filled later or sooner. 
-
-```csharp
-var archetype = new []{ typeof(Position), typeof(Velocity) };
-
-// Create 1k entities
-for(var index = 0; index < 1000; index++)
-    world.Create(archetype)
-
-world.Reserve(archetype, 1000000);              // Reserves space for additional 1mil entities
-for(var index = 0; index < 1000000; index++)    // Create additional 1 mil entities
-    world.Create(archetype)
-
-// In total there now 1mil and 1k entities in that certain archetype. 
 ```
 
 # Multithreading
