@@ -60,6 +60,9 @@ entity.Has<Position>();               // True if the entity has a position compo
 entity.Set(new Position( x = 10 ));   // Replaces the position component and updates it data
 entity.Get<Position>();               // Returns a reference to the entity position, can directly acess and update position attributes
 
+entity.Add<Velocity>(new Velocity()); // Adds a velocity component to it and moves it to a different archetype.
+entity.Remove<Velocity>();            // Removes the velocity component and moves it to a different archetype.
+
 entity.GetComponentTypes();           // Returns an array of its component types. Should be treated as readonly 
 entity.GetComponents();               // Returns an array of all its components, allocates memory. 
 ```
@@ -77,6 +80,9 @@ position.y++;                                     // Update y
 
 if(entity.Has<Position>())                        // Make sure that entity has a position ( Optional )
     entity.Set(new Position{ x = 10, y = 10 };    // Replaces the old position 
+
+entity.Remove<Velocity>();                         // Removes an velocity component and moves it to a new archetype.
+entity.Add<Velocity>(new Velocity{ x = 1, y = 1);  // Adds an velocity component and moves the entity back to the previous archetype. 
 ```
 
 # System aka. Query
