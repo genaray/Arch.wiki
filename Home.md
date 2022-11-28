@@ -21,22 +21,15 @@ public class Game {
     public struct Position { public float x, y; }
     public struct Velocity { public float dx, dy; }
     
-    // The entity structure and or filter/query
-    public static Type[] archetype = { typeof(Position), typeof(Velocity) };
-    
     public static void Main(string[] args) {
         
         var world = World.Create();
-        var query = new QueryDescription{ All = archetype };  // Query all entities with Position AND Velocity components
+        var query = new QueryDescription{ All = { typeof(Position), typeof(Velocity) }};  // Query all entities with Position AND Velocity components
 
         // Create entities
-        for (var index = 0; index < 1000; index++) {
-
-            var entity = world.Create(archetype);
-            entity.Set(new Position{ x = 0, y = 0});
-            entity.Set(new Velocity{ dx = 1, dy = 1});
-        }
-
+        for (var index = 0; index < 1000; index++) 
+            var entity = world.Create(new Position{ x = 0, y = 0}, new Velocity{ dx = 1, dy = 1});
+       
         // Query and modify entities 
         world.Query(in query, (ref Position pos, ref Velocity vel) => {
             pos.x += vel.dx;
