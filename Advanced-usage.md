@@ -61,41 +61,19 @@ Lets take a look at how the `world.Query` methods are implemented using that raw
 
 ```csharp
 // Inside the world
-public void Query<T0>(in QueryDescription description, ForEach<T0> forEach)
+[MethodImpl(MethodImplOptions.AggressiveInlining)]
+public void Query(in QueryDescription queryDescription, ForEach forEntity)
 {
-
-    // Cache query
-    if (!QueryCache.TryGetValue(description, out var query))
+    var query = Query(in queryDescription);
+    foreach (ref var chunk in query.GetChunkIterator())
     {
-        query = new Query(description);
-        QueryCache[description] = query;
-    }
+        var chunkSize = chunk.Size;
+        ref var entityFirstElement = ref ArrayExtensions.DangerousGetReference(chunk.Entities);
 
-    var size = Archetypes.Count;
-    for (var index = 0; index < size; index++)
-    {
-        var archetype = Archetypes[index];      
-        var archetypeSize = archetype.Size;
-        var bitset = archetype.BitSet;
-        
-        if (!query.Valid(bitset)) continue;  // Process archetype & chunks if it fits the query description
-        
-        // Loop over all its chunks in an unsafe manner
-        ref var chunkFirstElement = ref archetype.Chunks[0];
-        for (var chunkIndex = 0; chunkIndex < archetypeSize; chunkIndex++)
+        for (var entityIndex = 0; entityIndex < chunkSize; entityIndex++)
         {
-            ref readonly var chunk = ref Unsafe.Add(ref chunkFirstElement, chunkIndex);
-            var chunkSize = chunk.Size;
-
-            var t0Array = chunk.GetArray<T0>();        // Acess component array
-            ref var t0FirstElement = ref t0Array[0];
-
-            // Loop over all components in an unsafe manner
-            for (var entityIndex = 0; entityIndex < chunkSize; entityIndex++)
-            {
-                ref var t0Component = ref Unsafe.Add(ref t0FirstElement, entityIndex);
-                forEach(ref t0Component);
-            }
+            ref readonly var entity = ref Unsafe.Add(ref entityFirstElement, entityIndex);
+            forEntity(entity);
         }
     }
 }
@@ -107,13 +85,10 @@ Lets look at an small example of how you could utilize those features.
 Lets say we want to iterate over every second entity with a `Position` component, since we dont wanna update ALL of them every tick. Well, you could do this easily like this e.g.
 
 ```csharp
-var archetype = new[]{ typeof(Position); }
-var queryDesc = new QueryDescription{ All = archetype };
+var queryDesc = new QueryDescription{ All = { typeof(Position) }};
+var query = world.Query(in queryDesc); // Get all chunks for entities with a position component
 
-var allChunks = new List<Chunk>();
-world.Query(in queryDesc, allChunks); // Get all chunks for entities with a position component
-
-foreach(var chunk in allChunks){
+foreach(ref var chunk in query.GetChunkIterator()){
 
     // Acess the position component array and loop over each position
     var positions = chunk.GetArray<Position>();
