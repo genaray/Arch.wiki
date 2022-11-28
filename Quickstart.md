@@ -41,8 +41,13 @@ Entities are being created by a world and will "live" in the world in which they
 When an entity is being created, you need to specify the components it will have. Components are basically the additional data or structure the entity will have. This is called "Archetype". 
 
 ```csharp
+var entity = world.Create(new Position(), new Velocity(),...);
+
+or
+
 var archetype = new []{ typeof(Position), typeof(Velocity), ... };
 var entity = world.Create(archetype);
+
 world.Destroy(in entity);
 ```
 
