@@ -76,8 +76,7 @@ With those utility methods you are able to implement your game logic.
 A small example could look like this...
 
 ```csharp
-var archetype = new []{ typeof(Position), typeof(Velocity) };
-var entity = world.Create(archetype);
+var entity = world.Create(new Position(), new Velocity());
 
 ref var position = ref entity.Get<Position>();    // Get reference to the position
 position.x++;                                     // Update x
@@ -88,6 +87,16 @@ if(entity.Has<Position>())                        // Make sure that entity has a
 
 entity.Remove<Velocity>();                         // Removes an velocity component and moves it to a new archetype.
 entity.Add<Velocity>(new Velocity{ x = 1, y = 1);  // Adds an velocity component and moves the entity back to the previous archetype. 
+```
+
+Its important to mention that there generic overloads for each of the calls above, they are way more performant since they batch the operations.
+
+```csharp
+entity.Add<T0...T9>();
+entity.Remove<T0...T9>();
+entity.Get<T0...T9>();
+entity.Set<T0...T9>();
+entity.Has<T0...T9>();
 ```
 
 # System aka. Query
