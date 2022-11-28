@@ -65,6 +65,7 @@ to this
 var entity = world.Create(new Transform(), new Movement());
 var refs = entity.Get<Transform, Movement>();
 ```
+> Structural entity changes should not happen during a Query or Iteration ! [#17](https://github.com/genaray/Arch/issues/17) will introduce this soon.
 
 # Highperformance Queries
 
