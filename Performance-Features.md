@@ -20,6 +20,52 @@ for(var index = 0; index < 1000000; index++)    // Create additional 1 mil entit
 // In total there now 1mil and 1k entities in that certain archetype. 
 ```
 
+# Batched operations
+
+For complex games its actually pretty common to work on entities directly, especially when there relations between entities.
+Normally this is often a bottleneck, however we recently implemented generic overloads for this kind of task to improve the performance. This is valid for `Entity`, `World`, `Archetype` and `Chunk`.
+
+```csharp
+// Entity overloads
+entity.Set<T0...T9>();
+entity.Get<T0...T9>();
+entity.Has<T0...T9>();
+entity.Add<T0...T9>();
+entity.Remove<T0...T9>();
+
+// World overloads
+world.Create<T0...T9>(...);
+world.Set<T0...T9>(in entity);
+world.Get<T0...T9>(in entity);
+world.Has<T0...T9>(in entity);
+world.Add<T0...T9>(in entity);
+world.Remove<T0...T9>(in entity);
+
+// Archetype overloads
+archetype.Set<T0...T9>(in entity);
+archetype.Get<T0...T9>(in entity);
+archetype.Has<T0...T9>();
+
+// Chunk overloads
+chunk.Set<T0...T9>(in entity);
+chunk.Get<T0...T9>(in entity);
+chunk.Has<T0...T9>();
+```
+
+So it will dramatically increase your games performance when you rewrite 
+```csharp
+var entity = world.Create(archetype);
+entity.Set(new Transform());
+entity.Set(new Movement());
+ref var t = ref entity.Get<Transform>();
+ref var m = ref entity.Get<Movement>();
+```
+to this
+```csharp
+var entity = world.Create(new Transform(), new Movement());
+var refs = entity.Get<Transform, Movement>();
+```
+
 # Highperformance Queries
 
 The default Query API is easy to use and still very fast, perfect for fast prototyping and the most features of your game. However sometimes you need even more power, thats where the highperformance queries kick in.
