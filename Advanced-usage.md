@@ -46,6 +46,10 @@ var chunks = archetypes[0].Chunks   // Returns direct acess to all chunks of a a
  
 world.GetArchetypes(in queryDescription, myArchetypeList);  // Fills all archetypes fitting the query description into the passed list
 world.GetChunks(in queryDescription, myChunkList);          // Fills all chunks fitting the query description into the passed list
+
+var query = world.Query(in queryDescription);               // Creates a query
+query.GetArchetypeIterator();                               // Returns iterator, iterating over only valid archetypes fitting the query
+query.GetChunkIterator();                                   // Returns iterator, iterating over only valid chunks fitting the query
 ```
 
 Acessing or using those methods, you will have the power to extend the features of this lib and acess its underlaying foundation. It can be used for e.g. : 
