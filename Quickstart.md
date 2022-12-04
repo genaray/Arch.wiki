@@ -130,7 +130,7 @@ To perform this operation we need to iterate over all entities having both a `Po
 
 The `world.Query` method than smartly searches for entities having both a `Position` and `Velocity`, either a `Player` or `Projectile` and no `AI` component and executes the defined logic for all of those fitting entities. 
 
-Its also important to know that there are multiple different overloads to perform such a query.
+Besides `All`, `Any` and `None`, `QueryDescription` can also target a exclusive set of components via `Exclusive`. If thats set, it will ignore `All`, `Any` and `None` and only target entities with a exactly defined set of components. Its also important to know that there are multiple different overloads to perform such a query.
 > The less you query in terms of components and the size of components... the faster the query is !
 
 ```csharp
