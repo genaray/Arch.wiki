@@ -179,6 +179,68 @@ foreach(ref var chunk in myQuery.GetChunkIterator()){
 }
 ```
 
+# Command Buffers
+
+Entity creation, deletion and structural changes can not happen during a query or entity iteration. Otherwhise it would ruin the good performance, however theres still a way to do this, let me introduce you to "buffers". 
+
+There 4 buffers, each one specialised for a certain operation : 
+- `CreationBuffer` - A buffer which records creation commands
+- `ModificationBuffer` - A Buffer which records set operations
+- `StructuralBuffer` - A buffer which records structural operations
+- `DestructionBuffer` - A buffer which records destroy operations
+
+Each one of them features several methods to record operations and must be playbacked to transfer the changes to the world. The best is... they are thread safe !  
+
+Lets take a look at a small example for entity creation via a buffer...
+
+```csharp
+var group = new Type[]{ typeof(Explosion), typeof(Position) };
+var creationBuffer = new CreationBuffer(world, 1024); <- Initial capacity, not total capacity 
+world.ParallelQuery(in desc, (in Entity en) => {
+
+   var entity = creationBuffer.Create(group);  <- Record entity create operation
+   entity.Set<Explosion>(...);                 <- Set data...
+   entity.Set<Position>(...);
+});
+creationBuffer.Playback();  // Must happen after a queries on the mainthread. 
+```
+
+Lets say you wanna record entity destroy commands instead...
+
+```csharp
+var buffer = DestructionBuffer(world);
+world.Query(in _queryDescription, buffer.Destroy);  // Short variant for (in Entity en) => { buffer.Destroy(en); }
+buffer.Playback();
+```
+
+You can also record structural operations like this...
+
+```csharp
+var buffer = new StructuralBuffer(world);
+world.ParallelQuery(in _queryDescription, (in Entity entity) => {
+            
+   var addToEntity = buffer.BatchAdd(in entity);  // BatchRemove() is for removing components...
+   buffer.Add<Ai>(in addToEntity);
+   buffer.Add<int>(in addToEntity);
+});
+buffer.Playback();
+```
+
+And lastly you can also record normal `.Set` operations :) 
+
+```csharp
+var buffer = new ModificationBuffer(world);
+world.ParallelQuery(in _queryDescription, (in Entity entity) => {
+            
+    var bufferedEntity = buffer.Modify(in entity);
+    buffer.Set(in bufferedEntity, new Transform{ X = 20 });
+    buffer.Set(in bufferedEntity, new Rotation{ X = 20 });
+});
+buffer.Playback();
+```
+
+Buffers are threadsafe and very fast, perfect for such scenarios. They can and should always be reused ! :) 
+
 # Outlook
 
 This is all you need to know, with this little knowledge you are already able to bring your worlds to life.  
