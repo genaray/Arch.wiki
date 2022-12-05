@@ -200,3 +200,74 @@ world.ParallelQuery(in query, new VelocityUpdate());
 ```
 
 In multithreaded environment you should NEVER modify the world, archetype or chunk structure. You should not add or remove entities... however its totally fine to update entities.
+
+## Performance tipps 
+
+Lets talk about some tipps for getting the most out of this ECS framework.
+Follow these for hotpaths and performance critical code, otherwhise you are free to do whatever you want.
+
+### Entity Size
+
+Keep your entities as small as possible, their components should only hold the bare minimum. Remove unecesarry fields and try to outsource common values. The smaller your entity is in terms of byte size, the faster your systems will run.  
+ 
+```csharp
+// Game stats for an RPG
+public struct Stats { public float minHealth, maxHealth, physicalDamage, physicalDefence, luck, critical, ... }
+entity.Set<Stats>(new Stats(...));
+```
+
+Are you sure that this is really necessary ? In the most cases its not, each e.g. `Orc` will mostly have the same stats. Try to store a reference to it instead. This also great to reduce your memory usage in general, its called the [Flyweight Pattern](https://refactoring.guru/design-patterns/flyweight).
+
+```csharp
+public struct Stats { public float minHealth, maxHealth, physicalDamage, physicalDefence, luck, critical, ... }
+public struct StatReference{ public int index; };
+
+public Stats[] StatsArray = new Stats[]{ ... };
+
+orcEntity.Set<StatReference>(new StatReference{ index = 10 });  // Entity references the stats located in the 10th index of the Stats array.
+otherOrcEntity.Set<StatReference>(new StatReference{ index = 10 });  // Entity references the stats located in the 10th index of the Stats array.
+
+// In your system you need to acess that array based on your needs
+```
+
+Look, its not that hard, right ? By storing huge structs somewhere else, your entities are becoming smaller... and if they are smaller, more fit into each chunk and less memory is being loaded into the cache. This combination makes the queries much faster. 
+
+### Divide and Rule
+
+Seperate and divide your entity components based on what you query. This will improve your query performance by a lot.  
+Lets look at one example.
+
+```csharp
+public struct Transform{ public float x,y,z, rotX,rotY,rotZ };  // Stores position AND rotation
+
+world.query(..., (ref Transform tranform) => {
+   // Update position
+};
+
+
+world.query(..., (ref Transform tranform) => {
+   // Update rotation
+};
+```
+
+What do you notice ? Exactly... you iterate over all Transforms to update the position... and later you iterate over all transforms to update the rotation. This is a no go, why do you iterate over `Transform` if you really just need to acess the `Rotation` from it ? 
+
+This will slow down your query since the CPU needs to load more data into the cache, unused data. Since when you iterate over `Transform` to update its `Rotation`, you also load the `Position` with it... which in this case in not necessary and slow.  
+
+Instead you should always divide components based on your specialised needs.
+
+```csharp
+public struct Position{ public float x,y,z };  // Stores position
+public struct Rotation{ public float rotX, rotY, rotZ } // Stores rotation
+
+world.query(..., (ref Position pos) => {
+   // Update position
+};
+
+
+world.query(..., (ref Rotation rot) => {
+   // Update rotation
+};
+```
+
+This will only load and process what you really need, thus it becomes way faster. So always remember, divide your components and only query what you really need at that particular moment. 
