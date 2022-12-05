@@ -201,12 +201,12 @@ world.ParallelQuery(in query, new VelocityUpdate());
 
 In multithreaded environment you should NEVER modify the world, archetype or chunk structure. You should not add or remove entities... however its totally fine to update entities.
 
-## Performance tipps 
+# Performance tipps 
 
 Lets talk about some tipps for getting the most out of this ECS framework.
 Follow these for hotpaths and performance critical code, otherwhise you are free to do whatever you want.
 
-### Entity Size
+## Entity Size
 
 Keep your entities as small as possible, their components should only hold the bare minimum. Remove unecesarry fields and try to outsource common values. The smaller your entity is in terms of byte size, the faster your systems will run.  
  
@@ -232,7 +232,7 @@ otherOrcEntity.Set<StatReference>(new StatReference{ index = 10 });  // Entity r
 
 Look, its not that hard, right ? By storing huge structs somewhere else, your entities are becoming smaller... and if they are smaller, more fit into each chunk and less memory is being loaded into the cache. This combination makes the queries much faster. 
 
-### Divide and Rule
+## Divide and Rule
 
 Seperate and divide your entity components based on what you query. This will improve your query performance by a lot.  
 Lets look at one example.
