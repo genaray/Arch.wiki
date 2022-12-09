@@ -246,5 +246,5 @@ Buffers are threadsafe and very fast, perfect for such scenarios. They can and s
 This is all you need to know, with this little knowledge you are already able to bring your worlds to life.  
 However, if you want to take a closer look at Arch and performance techniques : 
 
-- https://github.com/genaray/Arch/wiki/Performance-tipps
+- https://github.com/genaray/Arch/wiki/Performance-Features
 - https://github.com/genaray/Arch/wiki/Advanced-usage
