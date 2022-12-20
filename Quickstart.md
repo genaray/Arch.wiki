@@ -31,8 +31,7 @@ It is a simple struct with some metadata acting as a key to acess and manage its
 public readonly struct Entity : IEquatable<Entity> {
         
     public readonly int EntityId;    // Its id/key in the world
-    public readonly byte WorldId;    // The world the entity lives in
-    public readonly ushort Version;  // Its version, how often the entity or its id was recycled
+    public readonly byte WorldId;    // The world the entity lives in ( can be removed with PURE_ECS ) 
     ....
 }
 ```
@@ -45,7 +44,7 @@ var entity = world.Create(new Position(), new Velocity(),...);
 
 or
 
-var archetype = new []{ typeof(Position), typeof(Velocity), ... };
+var archetype = new ComponentType[]{ typeof(Position), typeof(Velocity), ... };
 var entity = world.Create(archetype);
 
 world.Destroy(in entity);
@@ -110,9 +109,9 @@ This is performed by using the world ( remember, it manages your created entitie
 ```csharp
 // Define a description of which entities you want to query
 var query = new QueryDescription {
-    All = new []{ typeof(Position), typeof(Velocity) },   // Should have all specified components
-    Any = new []{ typeof(Player), typeof(Projectile) },   // Should have any of those
-    None = new []{ typeof(AI) }                           // Should have none of those
+    All = new ComponentType[]{ typeof(Position), typeof(Velocity) },   // Should have all specified components
+    Any = new ComponentType[]{ typeof(Player), typeof(Projectile) },   // Should have any of those
+    None = new ComponentType[]{ typeof(AI) }                           // Should have none of those
 };
 
 // Execute the query
