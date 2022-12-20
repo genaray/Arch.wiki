@@ -24,7 +24,7 @@ public class Game {
     public static void Main(string[] args) {
         
         var world = World.Create();
-        var query = new QueryDescription{ All = ComponentType[]{ typeof(Position), typeof(Velocity) }};  // Query all entities with Position AND Velocity components
+        var query = new QueryDescription{ All = new ComponentType[]{ typeof(Position), typeof(Velocity) }};  // Query all entities with Position AND Velocity components
 
         // Create entities
         for (var index = 0; index < 1000; index++) 
