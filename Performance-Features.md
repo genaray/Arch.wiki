@@ -42,13 +42,13 @@ world.Add<T0...T9>(in entity);
 world.Remove<T0...T9>(in entity);
 
 // Archetype overloads
-archetype.Set<T0...T9>(in entity);
-archetype.Get<T0...T9>(in entity);
+archetype.Set<T0...T9>(ref Slot slot);
+archetype.Get<T0...T9>(ref Slot slot);
 archetype.Has<T0...T9>();
 
 // Chunk overloads
-chunk.Set<T0...T9>(in entity);
-chunk.Get<T0...T9>(in entity);
+chunk.Set<T0...T9>(in index);
+chunk.Get<T0...T9>(in index);
 chunk.Has<T0...T9>();
 ```
 
@@ -200,6 +200,35 @@ world.ParallelQuery(in query, new VelocityUpdate());
 ```
 
 In multithreaded environment you should NEVER modify the world, archetype or chunk structure. You should not add or remove entities... however its totally fine to update entities.
+
+# Pure ECS
+
+One default entity is up to 8 bytes in size. It contains an `int` as its `Id` and a int for a reference to its `World`.
+A bunch of extensions utilize the `WorldId` inside the `Entity` to add several methods for easing the workflow with them.
+
+However in some cases it makes sense to remove the `WorldId` from the `Entity` to save those additional 4 bytes. The slimmer the entity is, the more entities fit into a chunk and the better the iteration speed is. 
+
+With a simple `#define PURE_ECS` inside your forked repo, you can easily turn on this "pure ecs" paradigm. It removes the `WorldId` from the entity and resizes it to exactly 4 bytes. This increases the iteration speed and saves memory. However, you will not be able to use any `Entity` extension methods anymore, you will need to operate on the world directly.
+
+```csharp
+world.Query(in desc, (in Entity en, ...) -> {
+
+   var references = en.Get<Transform, Velocity>();
+   ...
+});
+```
+
+Must be rewritten to this...
+
+```csharp
+#define PURE_ECS
+public static World world;
+world.Query(in desc, static (in Entity en, ...) -> {
+
+   var references = world.Get<Transform, Velocity>(in en);
+   ...
+});
+```
 
 # Performance tipps 
 
