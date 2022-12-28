@@ -31,7 +31,7 @@ It is a simple struct with some metadata acting as a key to access and manage it
 public readonly struct Entity : IEquatable<Entity> {
         
     public readonly int Id;          // Its id/key in the world
-    public readonly byte WorldId;    // The world the entity lives in ( can be removed with PURE_ECS ) 
+    public readonly int WorldId;    // The world the entity lives in ( can be removed with PURE_ECS ) 
     ....
 }
 ```
