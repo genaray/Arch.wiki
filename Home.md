@@ -17,10 +17,10 @@ Arch is bare minimum, easy to use and efficient. Let's say you want to create so
 public struct Position { public float X, Y; }
 public struct Velocity { public float Dx, Dy; }
 
-public class Game {
-    
-    public static void Main(string[] args) {
-        
+public class Game 
+{
+    public static void Main(string[] args) 
+    {
         var world = World.Create();
         var query = new QueryDescription{ All = new ComponentType[]{ typeof(Position), typeof(Velocity) }};  // Query all entities with Position AND Velocity components
 
