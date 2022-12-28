@@ -62,7 +62,7 @@ Let's take a look at the most important methods.
 ```csharp
 entity.IsAlive();                     // True if the entity is still existing in its world
 entity.Has<Position>();               // True if the entity has a position component
-entity.Set(new Position( x = 10 ));   // Replaces the position component and updates it data
+entity.Set(new Position( X = 10 ));   // Replaces the position component and updates it data
 entity.Get<Position>();               // Returns a reference to the entity position, can directly access and update position attributes
 
 entity.Add<Velocity>(new Velocity()); // Adds a velocity component to it and moves it to a different archetype.
@@ -79,14 +79,14 @@ A small example could look like this...
 var entity = world.Create(new Position(), new Velocity());
 
 ref var position = ref entity.Get<Position>();    // Get reference to the position
-position.x++;                                     // Update x
-position.y++;                                     // Update y
+position.X++;                                     // Update x
+position.Y++;                                     // Update y
 
 if(entity.Has<Position>())                        // Make sure that entity has a position ( Optional )
-    entity.Set(new Position{ x = 10, y = 10 };    // Replaces the old position 
+    entity.Set(new Position{ X = 10, Y = 10 };    // Replaces the old position 
 
 entity.Remove<Velocity>();                         // Removes a velocity component and moves it to a new archetype.
-entity.Add<Velocity>(new Velocity{ x = 1, y = 1);  // Adds a velocity component and moves the entity back to the previous archetype. 
+entity.Add<Velocity>(new Velocity{ X = 1, Y = 1);  // Adds a velocity component and moves the entity back to the previous archetype. 
 ```
 > Structural entity changes should not happen during a Query or Iteration! [#17](https://github.com/genaray/Arch/issues/17) will introduce this soon.  
 
@@ -119,8 +119,8 @@ world.Query(in query, entity => { /* Do something */ });
 
 // Execute the query and modify components in the same step, up to 10 generic components at the same time. 
 world.Query(in query, (ref Position pos, ref Velocity vel) => {
-    pos.x += vel.dx;
-    pos.y += vel.dy;
+    pos.X += vel.Dx;
+    pos.Y += vel.Dy;
 });
 ```
 
