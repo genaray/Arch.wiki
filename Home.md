@@ -10,16 +10,14 @@ Since .NetStandard is supported, you may also use it with Unity.
 
 # Code Sample
 
-Enough spoken, let's take a look at some code. Arch is bare minimum, easy to use, and efficient. 
-Let's say we want to create some game entities and make them move based on their velocity, sounds complicated?  
-
-It's not! Arch does everything for you, you only need to define the entities and the logic.
+Arch is bare minimum, easy to use and efficient. Let's say you want to create some game entities and make them move based on their velocity... sounds complicated? It's not! Arch does everything for you, you only need to define the entities and the logic.
 
 ```csharp
-public class Game {
+// Components (ignore the formatting, this saves space)
+public struct Position { public float X, Y; }
+public struct Velocity { public float Dx, Dy; }
 
-    public struct Position { public float x, y; }
-    public struct Velocity { public float dx, dy; }
+public class Game {
     
     public static void Main(string[] args) {
         
@@ -28,12 +26,12 @@ public class Game {
 
         // Create entities
         for (var index = 0; index < 1000; index++) 
-            var entity = world.Create(new Position{ x = 0, y = 0}, new Velocity{ dx = 1, dy = 1});
+            var entity = world.Create(new Position{ X = 0, Y = 0}, new Velocity{ Dx = 1, Dy = 1});
        
-        // Query and modify entities ( There also alternatives without lambdas ;) )
+        // Query and modify entities (There also alternatives without lambdas ;))
         world.Query(in query, (ref Position pos, ref Velocity vel) => {
-            pos.x += vel.dx;
-            pos.y += vel.dy;
+            pos.X += vel.Dx;
+            pos.Y += vel.Dy;
         });
     }
 }
