@@ -1,9 +1,9 @@
-I bet you dont wanna read tons of documentations, theory and other boring stuff right ?  
-Lets just ignore all that deep knowledge and jump in directly.
+I bet you don't wanna read tons of documentation, theory and other boring stuff right?  
+Let's just ignore all that deep knowledge and jump in directly.
 
 # ECS
 
-Entity Component System (ECS) is a software architectural pattern mostly used for the representation of game world objects or data oriented design in general. An ECS comprises entities composed from components of data, with systems or queries which operate on entities' components.  
+Entity Component System (ECS) is a software architectural pattern mostly used for the representation of game world objects or data-oriented design in general. An ECS comprises entities composed of components of data, with systems or queries which operate on entities' components.  
 
 ECS follows the principle of composition over inheritance, meaning that every entity is defined not by a type hierarchy, but by the components that are associated with it.
 
@@ -11,7 +11,7 @@ ECS follows the principle of composition over inheritance, meaning that every en
 
 The world acts as a management class for all its entities, it contains methods to create, destroy and query them and handles all the internal mechanics.  
 Therefore it is the most important class, you will use the world heavily.  
-Multiple worlds can be used in parallel, each instance and its entities are completly encapsulated from other worlds. Currently worlds and their content can not interact with each other, however this feature is already planned. 
+Multiple worlds can be used in parallel, each instance and its entities are completely encapsulated from other worlds. Currently, worlds and their content can not interact with each other, however, this feature is already planned. 
 
 Worlds are created and destroyed like this...
 
@@ -24,8 +24,8 @@ There can be up to `2,147,483,647` with up to `2,147,483,647` entities each.
 
 # Entity
 
-A entity represents your game entity.   
-It is a simple struct with some metadata acting as a key to acess and manage its components.  
+An entity represents your game entity.   
+It is a simple struct with some metadata acting as a key to access and manage its components.  
 
 ```csharp
 public readonly struct Entity : IEquatable<Entity> {
@@ -37,7 +37,7 @@ public readonly struct Entity : IEquatable<Entity> {
 ```
 
 Entities are being created by a world and will "live" in the world in which they were created.  
-When an entity is being created, you need to specify the components it will have. Components are basically the additional data or structure the entity will have. This is called "Archetype". 
+When an entity is created, you need to specify the components it will have. Components are the additional data or structure the entity will have. This is called "Archetype". 
 
 ```csharp
 var entity = world.Create(new Position(), new Velocity(),...);
@@ -49,30 +49,30 @@ var entity = world.Create(archetype);
 
 world.Destroy(in entity);
 ```
-> Creating/Destroying entities should not happen during a Query or Iteration ! [#17](https://github.com/genaray/Arch/issues/17) will introduce this soon.
+> Creating/Destroying entities should not happen during a Query or Iteration! [#17](https://github.com/genaray/Arch/issues/17) will introduce this soon.
 
 # Component
 
-Components are data assigned to your entity. With them you define how an entity looks and behaves, they basically define the gamelogic with pure data.   
-Its recommended to use struct components since they offer better speed. 
+Components are data assigned to your entity. With them you define how an entity looks and behaves, they define the game logic with pure data.   
+It's recommended to use struct components since they offer better speed. 
 
-To ease writing code, you can acess the entity directly to modify its components or to check its metadata.  
-Lets take a look at the most important methods. 
+To ease writing code, you can access the entity directly to modify its components or to check its metadata.  
+Let's take a look at the most important methods. 
 
 ```csharp
 entity.IsAlive();                     // True if the entity is still existing in its world
 entity.Has<Position>();               // True if the entity has a position component
 entity.Set(new Position( x = 10 ));   // Replaces the position component and updates it data
-entity.Get<Position>();               // Returns a reference to the entity position, can directly acess and update position attributes
+entity.Get<Position>();               // Returns a reference to the entity position, can directly access and update position attributes
 
 entity.Add<Velocity>(new Velocity()); // Adds a velocity component to it and moves it to a different archetype.
 entity.Remove<Velocity>();            // Removes the velocity component and moves it to a different archetype.
 
 entity.GetComponentTypes();           // Returns an array of its component types. Should be treated as readonly 
-entity.GetComponents();               // Returns an array of all its components, allocates memory. 
+entity.GetComponents();               // Returns an array of all its components and allocates memory. 
 ```
 
-With those utility methods you are able to implement your game logic.  
+With those utility methods, you can implement your game logic.  
 A small example could look like this...
 
 ```csharp
@@ -85,12 +85,12 @@ position.y++;                                     // Update y
 if(entity.Has<Position>())                        // Make sure that entity has a position ( Optional )
     entity.Set(new Position{ x = 10, y = 10 };    // Replaces the old position 
 
-entity.Remove<Velocity>();                         // Removes an velocity component and moves it to a new archetype.
-entity.Add<Velocity>(new Velocity{ x = 1, y = 1);  // Adds an velocity component and moves the entity back to the previous archetype. 
+entity.Remove<Velocity>();                         // Removes a velocity component and moves it to a new archetype.
+entity.Add<Velocity>(new Velocity{ x = 1, y = 1);  // Adds a velocity component and moves the entity back to the previous archetype. 
 ```
-> Structural entity changes should not happen during a Query or Iteration ! [#17](https://github.com/genaray/Arch/issues/17) will introduce this soon.  
+> Structural entity changes should not happen during a Query or Iteration! [#17](https://github.com/genaray/Arch/issues/17) will introduce this soon.  
 
-Its important to mention that there generic overloads for each of the calls above, they are way more performant since they batch the operations.
+It's important to mention that their generic overloads for each of the calls above are way more performant since they batch the operations.
 
 ```csharp
 entity.Add<T0...T9>();
@@ -102,7 +102,7 @@ entity.Has<T0...T9>();
 
 # System aka. Query
 
-Queries aka. Systems are used to iterate over a set of entities to apply logic and behaviour based on their components. 
+Queries aka. Systems are used to iterate over a set of entities to apply logic and behavior based on their components. 
 
 This is performed by using the world ( remember, it manages your created entities ) and by defining a description of which entities we want to iterate over. 
 
@@ -125,12 +125,12 @@ world.Query(in query, (ref Position pos, ref Velocity vel) => {
 ```
 
 In the example above we want to move our entities based on their `Position` and `Velocity` components. 
-To perform this operation we need to iterate over all entities having both a `Position` and `Velocity` component (`All`). We also want that our entity either is a `Player` or a `Projectile` (`Any`). However, we do not want to iterate and perform that calculation on entities which are controlled by an `AI` (`None`).  
+To perform this operation we need to iterate over all entities having both a `Position` and `Velocity` component (`All`). We also want that our entity either is a `Player` or a `Projectile` (`Any`). However, we do not want to iterate and perform that calculation on entities that are controlled by an `AI` (`None`).  
 
-The `world.Query` method than smartly searches for entities having both a `Position` and `Velocity`, either a `Player` or `Projectile` and no `AI` component and executes the defined logic for all of those fitting entities. 
+The `world.Query` method then smartly searches for entities having both a `Position` and `Velocity`, either a `Player` or `Projectile`, and no `AI` component and executes the defined logic for all of those fitting entities. 
 
-Besides `All`, `Any` and `None`, `QueryDescription` can also target a exclusive set of components via `Exclusive`. If thats set, it will ignore `All`, `Any` and `None` and only target entities with a exactly defined set of components. Its also important to know that there are multiple different overloads to perform such a query.
-> The less you query in terms of components and the size of components... the faster the query is !
+Besides `All`, `Any`, and `None`, `QueryDescription` can also target an exclusive set of components via `Exclusive`. If that's set, it will ignore `All`, `Any`, and `None` and only target entities with an exactly defined set of components. It's also important to know that there are multiple different overloads to perform such a query.
+> The less you query in terms of components and the size of components... the faster the query is!
 
 ```csharp
 
@@ -148,11 +148,11 @@ world.GetArchetypes(query, filteredArchetypes);                         // Fills
 world.GetChunks(query, filteredChunks);                                 // Fills all fitting chunks into the list 
 ```
 
-Archetype's and Chunk's are internal structures of the world and store entities with the same component types. You will mostly never use them directly, therefore more on them later. 
+Archetypes and Chunks are internal structures of the world and store entities with the same component types. You will mostly never use them directly, therefore more on them later. 
 
 # Enumerators
 
-There several high performance enumerators which can be used to enumerate over various classes.  
+There are several high-performance enumerators which can be used to enumerate various classes.  
 They might save you time and code. 
 
 ```csharp
@@ -164,7 +164,7 @@ foreach(ref var archetype in myQuery.GetArchetypeIterator()){ /** LOGIC **/ }  /
 foreach(ref var chunk in myQuery.GetChunkIterator()){ /** LOGIC **/ }          // Automatically loops over all chunks fitting the query. 
 ```
 
-If you do not want to use the high level queries you can make use of those enumerators. They are great to implement more lowlevel like iteration techniques over your entities and components.
+If you do not want to use the high-level queries you can make use of those enumerators. They are great to implement more low-level like iteration techniques over your entities and components.
 
 ```csharp
 
@@ -180,17 +180,17 @@ foreach(ref var chunk in myQuery.GetChunkIterator()){
 
 # Command Buffers
 
-Entity creation, deletion and structural changes can not happen during a query or entity iteration. Otherwhise it would ruin the good performance, however theres still a way to do this, let me introduce you to "buffers". 
+Entity creation, deletion, and structural changes can not happen during a query or entity iteration. Otherwise, it would ruin the good performance, however, there's still a way to do this, let me introduce you to "buffers". 
 
-There 4 buffers, each one specialised for a certain operation : 
-- `CreationBuffer` - A buffer which records creation commands
-- `ModificationBuffer` - A Buffer which records set operations
-- `StructuralBuffer` - A buffer which records structural operations
-- `DestructionBuffer` - A buffer which records destroy operations
+There are 4 buffers, each one specialized for a certain operation : 
+- `CreationBuffer` - A buffer that records creation commands
+- `ModificationBuffer` - A Buffer that records set operations
+- `StructuralBuffer` - A buffer that records structural operations
+- `DestructionBuffer` - A buffer that records destroy operations
 
-Each one of them features several methods to record operations and must be playbacked to transfer the changes to the world. The best is... they are thread safe !  
+Each one of them features several methods to record operations and must be playback to transfer the changes to the world. The best is... they are thread-safe!  
 
-Lets take a look at a small example for entity creation via a buffer...
+Let's take a look at a small example of entity creation via a buffer...
 
 ```csharp
 var group = new Type[]{ typeof(Explosion), typeof(Position) };
@@ -201,10 +201,10 @@ world.ParallelQuery(in desc, (in Entity en) => {
    entity.Set<Explosion>(...);                 <- Set data...
    entity.Set<Position>(...);
 });
-creationBuffer.Playback();  // Must happen after a queries on the mainthread. 
+creationBuffer.Playback();  // Must happen after a query on the main thread. 
 ```
 
-Lets say you wanna record entity destroy commands instead...
+Let's say you wanna record entity destroy commands instead...
 
 ```csharp
 var buffer = DestructionBuffer(world);
@@ -225,7 +225,7 @@ world.ParallelQuery(in _queryDescription, (in Entity entity) => {
 buffer.Playback();
 ```
 
-And lastly you can also record normal `.Set` operations :) 
+And lastly, you can also record normal `.Set` operations :) 
 
 ```csharp
 var buffer = new ModificationBuffer(world);
@@ -238,7 +238,7 @@ world.ParallelQuery(in _queryDescription, (in Entity entity) => {
 buffer.Playback();
 ```
 
-Buffers are threadsafe and very fast, perfect for such scenarios. They can and should always be reused ! :) 
+Buffers are threadsafe and very fast, perfect for such scenarios. They can and should always be reused! :) 
 
 # Outlook
 
