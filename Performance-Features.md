@@ -1,10 +1,10 @@
-"Its not fast enough, i wanna simulate millions of entities, Arch sucks..." - No it does not, we got you ! 
-Arch provides several features for especially those cases.
+"It's not fast enough, I wanna simulate millions of entities, Arch sucks..." - No it does not, we got you! 
+Arch provides several features, especially in those cases.
 
 
 # Bulk adding
 
-Arch supports bulk adding of entities, this is incredible fast since it allows us to allocate enough space for a certain set of entities in one go. This reservation happens on top of the already existing entities in an archetype. You only need to reserve space once and than it will be filled later or sooner. 
+Arch supports bulk adding of entities, this is incredibly fast since it allows us to allocate enough space for a certain set of entities in one go. This reservation happens on top of the already existing entities in an archetype. You only need to reserve space once and then it will be filled later or sooner. 
 
 ```csharp
 var archetype = new []{ typeof(Position), typeof(Velocity) };
@@ -22,8 +22,8 @@ for(var index = 0; index < 1000000; index++)    // Create additional 1 mil entit
 
 # Batched operations
 
-For complex games its actually pretty common to work on entities directly, especially when there relations between entities.
-Normally this is often a bottleneck, however we recently implemented generic overloads for this kind of task to improve the performance. This is valid for `Entity`, `World`, `Archetype` and `Chunk`.
+For complex games, it's pretty common to work on entities directly, especially when there are relations between entities.
+Normally this is often a bottleneck, however, we recently implemented generic overloads for this kind of task to improve the performance. This is valid for `Entity`, `World`, `Archetype`, and `Chunk`.
 
 ```csharp
 // Entity overloads
@@ -65,18 +65,18 @@ to this
 var entity = world.Create(new Transform(), new Movement());
 var refs = entity.Get<Transform, Movement>();
 ```
-> Structural entity changes should not happen during a Query or Iteration ! [#17](https://github.com/genaray/Arch/issues/17) will introduce this soon.
+> Structural entity changes should not happen during a Query or Iteration! [#17](https://github.com/genaray/Arch/issues/17) will introduce this soon.
 
 # Highperformance Queries
 
-The default Query API is easy to use and still very fast, perfect for fast prototyping and the most features of your game. However sometimes you need even more power, thats where the highperformance queries kick in.
+The default Query API is easy to use and still very fast, perfect for fast prototyping and the most features of your game. However, sometimes you need even more power, that's where the high-performance queries kick in.
 
 ```csharp
 world.HPQuery<Struct,T0,T1...>(in queryDescription, ref myStruct);
 world.HPEQuery<Struct,T0,T1...>(in queryDescription, ref myEStruct);
 ```
 
-Those highperformance queries use an interfacee and its struct implementation. This allows the compiler to inline the method call which results in less adress jumping and even faster iteration speed. Therefore you need to know two important interfaces and how to implement them.
+Those high-performance queries use an interface and its struct implementation. This allows the compiler to inline the method call which results in less address jumping and even faster iteration speed. Therefore you need to know two important interfaces and how to implement them.
 
 ```csharp
 public interface IForEach<T0...T10>{
@@ -89,7 +89,7 @@ public interface IForEachEntity<T0...T10>{
 
 ```
 
-Those two interfaces provide Update methods with various generic overloads which can be used to implement the entity operations. All you need to do is implementing the interface in a struct and passing that struct to the highperformance query api. 
+Those two interfaces provide Update methods with various generic overloads which can be used to implement the entity operations. All you need to do is implement the interface in a struct and pass that struct to the high-performance query API. 
 
 ```csharp
 public struct VelocityUpdate : IForEach<Position, Velocity> {
@@ -122,7 +122,7 @@ world.HPQuery<VelocityUpdate, Position, Velocity>(in queryDescription, ref velUp
 Console.WriteLine(velUpdate.counter);
 ```
 
-Thats all, pretty cool right ? However in some cases you may also need a direct reference to the entity itself. In this case theres the `IForEachEntity` interface which is required.
+That's all, pretty cool right? However, in some cases, you may also need a direct reference to the entity itself. In this case there's the `IForEachEntity` interface that is required.
 
 ```csharp
 public struct VelocityUpdate : IForEachEntity<Position, Velocity> {
@@ -140,17 +140,17 @@ world.HPEQuery<VelocityUpdate, Position, Velocity>(in queryDescription);  // <- 
 
 # Multithreading
 
-Still not fast enough ? You really want to simulate those million entities, dont you ? Well... i got your back !  
-Arch uses a selfwritten and alloc free [JobScheduler](https://github.com/genaray/ZeroAllocJobScheduler) under the hood to dispatch your query logic to a bunch of worker threads. 
+Still not fast enough? You want to simulate those million entities, don't you? Well... I got your back!  
+Arch uses a self-written and alloc-free [JobScheduler](https://github.com/genaray/ZeroAllocJobScheduler) under the hood to dispatch your query logic to a bunch of worker threads. 
 
-Before you can use those features you need to create an instance of the `JobScheduler`, this creates an singleton which the `World` will use. 
+Before you can use those features you need to create an instance of the `JobScheduler`, this creates a singleton that the `World` will use. 
 
 ```csharp
 var jobScheduler = new JobScheduler.JobScheduler("WorkerThread", threadAmountOptional);  // Is required to be initialized somewhere in your project
 jobScheduler.Dispose();  // Once you exit your game/app
 ```
 
-The easiest ways to make use of that multithreading are the `Parallel` Query overloads. The syntax is exactly the same as the normal Query methods you already know. 
+The easiest ways to make use of that multithreading are the `Parallel` Query overloads. The syntax is the same as the normal Query methods you already know. 
 
 ```csharp
 world.ParallelQuery(in query, ...);
@@ -174,9 +174,9 @@ world.ParallelQuery(in query, (ref Transform t, ref Velocity v) => {
 });
 ```
 
-And thats all ! The rest is handled under the hood, however those calls are blocking the mainthread. A parallel query is being scheduled to a bunch of worker-threads and the call waits for all scheduled jobs to finish before proceeding with the next query. Since the jobs are processed by multiple worker-threads simultaneous its incredible fast. 
+And that's all! The rest is handled under the hood, however, those calls are blocking the main thread. A parallel query is being scheduled to a bunch of worker threads and the call waits for all scheduled jobs to finish before proceeding with the next query. Since the jobs are processed by multiple worker-threads simultaneously it's incredible fast. 
 
-An alternative to those highlevel queries is the `IChunkJob` interface which can be passed to an specific overload. This inlined interface is then called by each worker thread for the processed chunks and you can define the logic yourself.
+An alternative to those high-level queries is the `IChunkJob` interface which can be passed to a specific overload. This inlined interface is then called by each worker thread for the processed chunks and you can define the logic yourself.
 
 ```csharp
 
@@ -199,16 +199,16 @@ public struct VelocityUpdate : IChunkJob{
 world.ParallelQuery(in query, new VelocityUpdate());
 ```
 
-In multithreaded environment you should NEVER modify the world, archetype or chunk structure. You should not add or remove entities... however its totally fine to update entities.
+In a multithreaded environment, you should NEVER modify the world, archetype, or chunk structure. You should not add or remove entities... however it's totally fine to update entities.
 
 # Pure ECS
 
-One default entity is up to 8 bytes in size. It contains an `int` as its `Id` and a int for a reference to its `World`.
-A bunch of extensions utilize the `WorldId` inside the `Entity` to add several methods for easing the workflow with them.
+One default entity is up to 8 bytes in size. It contains an `int` as its `Id` and an int for a reference to its `World`.
+A bunch of extensions utilizes the `WorldId` inside the `Entity` to add several methods for easing the workflow with them.
 
-However in some cases it makes sense to remove the `WorldId` from the `Entity` to save those additional 4 bytes. The slimmer the entity is, the more entities fit into a chunk and the better the iteration speed is. 
+However, in some cases, it makes sense to remove the `WorldId` from the `Entity` to save those additional 4 bytes. The slimmer the entity is, the more entities fit into a chunk and the better the iteration speed is. 
 
-With a simple `#define PURE_ECS` inside your forked repo, you can easily turn on this "pure ecs" paradigm. It removes the `WorldId` from the entity and resizes it to exactly 4 bytes. This increases the iteration speed and saves memory. However, you will not be able to use any `Entity` extension methods anymore, you will need to operate on the world directly.
+With a simple `#define PURE_ECS` inside your forked repo, you can easily turn on this "pure ECS" paradigm. It removes the `WorldId` from the entity and resizes it to exactly 4 bytes. This increases the iteration speed and saves memory. However, you will not be able to use any `Entity` extension methods anymore, you will need to operate on the world directly.
 
 ```csharp
 world.Query(in desc, (in Entity en, ...) -> {
@@ -232,12 +232,12 @@ world.Query(in desc, static (in Entity en, ...) -> {
 
 # Performance tipps 
 
-Lets talk about some tipps for getting the most out of this ECS framework.
-Follow these for hotpaths and performance critical code, otherwhise you are free to do whatever you want.
+Let's talk about some tips for getting the most out of this ECS framework.
+Follow these for hot paths and performance-critical code, otherwise you are free to do whatever you want.
 
 ## Entity Size
 
-Keep your entities as small as possible, their components should only hold the bare minimum. Remove unecesarry fields and try to outsource common values. The smaller your entity is in terms of byte size, the faster your systems will run.  
+Keep your entities as small as possible, their components should only hold the bare minimum. Remove unnecessary fields and try to outsource common values. The smaller your entity is in terms of byte size, the faster your systems will run.  
  
 ```csharp
 // Game stats for an RPG
@@ -245,7 +245,7 @@ public struct Stats { public float minHealth, maxHealth, physicalDamage, physica
 entity.Set<Stats>(new Stats(...));
 ```
 
-Are you sure that this is really necessary ? In the most cases its not, each e.g. `Orc` will mostly have the same stats. Try to store a reference to it instead. This also great to reduce your memory usage in general, its called the [Flyweight Pattern](https://refactoring.guru/design-patterns/flyweight).
+Are you sure that this is really necessary? In most cases it's not, each e.g. `Orc` will mostly have the same stats. Try to store a reference to it instead. This is also great to reduce your memory usage in general, it's called the [Flyweight Pattern](https://refactoring.guru/design-patterns/flyweight).
 
 ```csharp
 public struct Stats { public float minHealth, maxHealth, physicalDamage, physicalDefence, luck, critical, ... }
@@ -256,15 +256,15 @@ public Stats[] StatsArray = new Stats[]{ ... };
 orcEntity.Set<StatReference>(new StatReference{ index = 10 });  // Entity references the stats located in the 10th index of the Stats array.
 otherOrcEntity.Set<StatReference>(new StatReference{ index = 10 });  // Entity references the stats located in the 10th index of the Stats array.
 
-// In your system you need to acess that array based on your needs
+// In your system you need to access that array based on your needs
 ```
 
-Look, its not that hard, right ? By storing huge structs somewhere else, your entities are becoming smaller... and if they are smaller, more fit into each chunk and less memory is being loaded into the cache. This combination makes the queries much faster. 
+Look, it's not that hard, right? By storing huge structs somewhere else, your entities are becoming smaller... and if they are smaller, more fit into each chunk, and less memory is being loaded into the cache. This combination makes the queries much faster. 
 
 ## Divide and Rule
 
-Seperate and divide your entity components based on what you query. This will improve your query performance by a lot.  
-Lets look at one example.
+Separate and divide your entity components based on what you query. This will improve your query performance a lot.  
+Let's look at one example.
 
 ```csharp
 public struct Transform{ public float x,y,z, rotX,rotY,rotZ };  // Stores position AND rotation
@@ -279,11 +279,11 @@ world.query(..., (ref Transform tranform) => {
 };
 ```
 
-What do you notice ? Exactly... you iterate over all Transforms to update the position... and later you iterate over all transforms to update the rotation. This is a no go, why do you iterate over `Transform` if you really just need to acess the `Rotation` from it ? 
+What do you notice? Exactly... you iterate over all Transforms to update the position... and later you iterate over all transforms to update the rotation. This is a no-go, why do you iterate over `Transform` if you really just need to access the `Rotation` from it? 
 
-This will slow down your query since the CPU needs to load more data into the cache, unused data. Since when you iterate over `Transform` to update its `Rotation`, you also load the `Position` with it... which in this case in not necessary and slow.  
+This will slow down your query since the CPU needs to load more data into the cache, unused data. Since when you iterate over `Transform` to update its `Rotation`, you also load the `Position` with it... which in this case is not necessary and slow.  
 
-Instead you should always divide components based on your specialised needs.
+Instead, you should always divide components based on your specialized needs.
 
 ```csharp
 public struct Position{ public float x,y,z };  // Stores position
@@ -299,4 +299,4 @@ world.query(..., (ref Rotation rot) => {
 };
 ```
 
-This will only load and process what you really need, thus it becomes way faster. So always remember, divide your components and only query what you really need at that particular moment. 
+This will only load and process what you need, thus it becomes way faster. So always remember, to divide your components and only query what you need at that particular moment. 
