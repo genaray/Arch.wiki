@@ -1,4 +1,4 @@
-The current Benchmark tested a bunch of different iterations and acess techniques. However the most interesting one is the `QueryBenchmark`. 
+The current Benchmark tested a bunch of different iterations and access techniques. However, the most interesting one is the `QueryBenchmark`. 
 It tests `world.Query` against `world.HPQuery` and a `world.Query(in desc, (in Entity) => { entity.Get<T>... }` variant. 
 
 ```CSHARP
@@ -6,7 +6,7 @@ public struct Transform{ float x; float y; float z; }
 public struct Velocity{ float x; float y; }
 ```
 
-The used structs are actually quite big, the smaller the components, the faster the query. However i wanted to create a realistic approach and therefore used a combination of Transform and Velocity. 
+The used structs are quite big, the smaller the components, the faster the query. However, I wanted to create a realistic approach and therefore used a combination of Transform and Velocity. 
 
 
 # NET.7
