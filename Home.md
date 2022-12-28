@@ -21,14 +21,13 @@ public class Game
 {
     public static void Main(string[] args) 
     {
+        // Create world and entities with position and velocity.
         var world = World.Create();
-        var query = new QueryDescription{ All = new ComponentType[]{ typeof(Position), typeof(Velocity) }};  // Query all entities with Position AND Velocity components
-
-        // Create entities
         for (var index = 0; index < 1000; index++) 
-            var entity = world.Create(new Position{ X = 0, Y = 0}, new Velocity{ Dx = 1, Dy = 1});
-       
-        // Query and modify entities (There also alternatives without lambdas ;))
+            world.Create(new Position{ X = 0, Y = 0}, new Velocity{ Dx = 1, Dy = 1});
+        
+        // Query and modify entities ( There are also alternatives without lambdas ;) ) 
+        var query = new QueryDescription{ All = new ComponentType[]{ typeof(Position), typeof(Velocity) } }; // Targets entities with Position AND Velocity.
         world.Query(in query, (ref Position pos, ref Velocity vel) => {
             pos.X += vel.Dx;
             pos.Y += vel.Dy;
