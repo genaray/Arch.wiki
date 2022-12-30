@@ -185,7 +185,7 @@ Sometimes, however, it makes sense to record operations and later transfer them 
 For this reason, command buffers exist.
 
 ```csharp
-var entity = world.Create(new ComponentType[] {typeof(Transform), typeof(Rotation), typeof(int) });                  // Entity in world.
+var entity = world.Create<Transform, Rotation, int>();                                                               // Entity in world.
 var bufferedEntity = commandBuffer.Create(new ComponentType[] {typeof(Transform), typeof(Rotation), typeof(int) });  // Later also generic overloads to get rid of arrays. 
         
 // Records operations on the existing entity.
