@@ -49,7 +49,6 @@ var entity = world.Create(archetype);
 
 world.Destroy(in entity);
 ```
-> Creating/Destroying entities should not happen during a Query or Iteration! [#17](https://github.com/genaray/Arch/issues/17) will introduce this soon.
 
 # Component
 
@@ -88,7 +87,6 @@ if(entity.Has<Position>())                        // Make sure that entity has a
 entity.Remove<Velocity>();                         // Removes a velocity component and moves it to a new archetype.
 entity.Add<Velocity>(new Velocity{ X = 1, Y = 1);  // Adds a velocity component and moves the entity back to the previous archetype. 
 ```
-> Structural entity changes should not happen during a Query or Iteration! [#17](https://github.com/genaray/Arch/issues/17) will introduce this soon.  
 
 It's important to mention that their generic overloads for each of the calls above are way more performant since they batch the operations.
 
@@ -115,7 +113,7 @@ var query = new QueryDescription {
 };
 
 // Execute the query
-world.Query(in query, entity => { /* Do something */ });
+world.Query(in query, (in Entity entity) => { /* Do something */ });
 
 // Execute the query and modify components in the same step, up to 10 generic components at the same time. 
 world.Query(in query, (ref Position pos, ref Velocity vel) => {
@@ -135,7 +133,7 @@ Besides `All`, `Any`, and `None`, `QueryDescription` can also target an exclusiv
 ```csharp
 
 world.Query(in query);                                                   // Returns a query which can be iterated over manually
-world.Query(in query, entity => {});                                     // Passes the fitting entity
+world.Query(in query, (in Entity entity) => {});                                     // Passes the fitting entity
 world.Query(in query, (ref T1 t1, T2 t2, ...) => {})                     // Passes the defined components of the fitting entity, up to 10 components
 world.Query(in query, (in Entity en, ref T1 t1, ref T2 t2, ...) => {})   // Passed the fitting entity and its defined components, up to 10 components 
 
