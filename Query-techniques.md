@@ -3,7 +3,7 @@ Arch has a number of different ways to search and iterate over entities.
 While this may seem a bit complex at first, each of these ways has advantages and disadvantages and is perfect for specific situations.
 In this article we will take a closer look at them. 
 
-## Overview
+# Overview
 
 There are currently 4 different query Apis that you can use as you wish.
 
@@ -15,7 +15,7 @@ There are currently 4 different query Apis that you can use as you wish.
 We will leave out the parallel methods for the time being, since they do not represent a new type of query, but only supplement it with multithreading.
 The same applies to the entity variants, which simply pass the entity.
 
-## `World.Query`
+# `World.Query`
 
 Advantages:
 - Less code
@@ -40,7 +40,7 @@ World.Query(in desc, (in Entity en, ref Position pos, ref Velocity vel) => {
 });
 ```
 
-## `World.InlineQuery` ([InlineQuery Wiki](https://github.com/genaray/Arch/wiki/Performance-Features#highperformance-queries))
+# `World.InlineQuery` ([InlineQuery Wiki](https://github.com/genaray/Arch/wiki/Performance-Features#highperformance-queries))
 
 Advantages:
 - Damn fast
@@ -69,7 +69,7 @@ or
 world.InlineEntityQuery<VelocityUpdate, Position, Velocity>(in queryDescription); // When you use IForEachWithEntity
 ```
 
-## Custom enumeration
+# Custom enumeration
 
 Advantages:
 - The fastest query variant
@@ -99,7 +99,7 @@ foreach(ref var chunk in query.GetChunkIterator())
 }
 ```
 
-## Query generation using [Arch.Extended](https://github.com/genaray/Arch.Extended)
+# Query generation using [Arch.Extended](https://github.com/genaray/Arch.Extended)
 
 
 Advantages:
