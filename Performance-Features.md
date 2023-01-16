@@ -300,3 +300,12 @@ world.query(..., (ref Rotation rot) => {
 ```
 
 This will only load and process what you need, thus it becomes way faster. So always remember, to divide your components and only query what you need at that particular moment. 
+
+## Update single fields
+
+Update only fields instead of the whole object or struct. 
+This has the advantage that less code is generated, which makes the code slightly faster. 
+
+This can make a small but significant difference depending on the scenario. 
+
+This was analyzed and benchmarked during a discussion: https://github.com/genaray/Arch/discussions/49
