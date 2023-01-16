@@ -123,24 +123,14 @@ public partial class MovementSystem : BaseSystem<World, float>{
 
     public MovementSystem(World world) : base(world) {}
     
-    // Generates a query and calls this annotated method for all entities with position and velocity components.
-    [Query]  // Marks method inside BaseSystem for source generation.
+
+    [Query] 
+    // [All<...>, Any<...>, None<...>] to filter
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void MoveEntity([Data] ref float time, ref Position pos, ref Velocity vel)  // Entity requires atleast those components. "in Entity" can also be passed. 
+    public void MoveEntity([Data] ref float time, ref Position pos, ref Velocity vel)  
     {
         pos.X += time * vel.X;
         pos.Y += time * vel.Y;
-    }
-    
-    /// Generates a query and calls this method for all entities with velocity, player, mob, particle, either moving or idle and no dead component.
-    /// All, Any, None are seperate attributes and do not require each other.
-    [Query]
-    [All<Player, Mob, Particle>, Any<Moving, Idle>, None<Alive>]  // Adds filters to the source generation to adress certain entities. 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void StopDeadEntities(ref Velocity vel)
-    {
-        vel.X = 0;
-        vel.Y = 0;
     }
 }
 ```
