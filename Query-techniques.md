@@ -123,7 +123,6 @@ public partial class MovementSystem : BaseSystem<World, float>{
 
     public MovementSystem(World world) : base(world) {}
     
-
     [Query] 
     // [All<...>, Any<...>, None<...>] to filter
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
