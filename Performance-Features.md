@@ -306,6 +306,19 @@ This will only load and process what you need, thus it becomes way faster. So al
 Update only fields instead of the whole object or struct. 
 This has the advantage that less code is generated, which makes the code slightly faster. 
 
-This can make a small but significant difference depending on the scenario. 
+```csharp
+World.Query(in desc, (ref Position pos, ref Velocity vel) => {
+   pos.X += vel.X;
+   pos.Y += vel.Y;
+});
 
+instead of 
+
+World.Query(in desc, (ref Position pos, ref Velocity vel) => {
+   pos = new Position(pos.X + vel.X, pos.Y + vel.Y);
+});
+```
+
+This can make a small but significant difference depending on the scenario. 
 This was analyzed and benchmarked during a discussion: https://github.com/genaray/Arch/discussions/49
+
