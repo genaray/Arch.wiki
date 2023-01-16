@@ -118,18 +118,12 @@ The recommended way that combines the best of all previous variants is [Arch.Ext
 Through the source generator, you write less boilerplate code and it automatically generates a query with the best performance.
 
 ```csharp
-// BaseSystem provides several usefull methods for interacting and structuring systems
-public partial class MovementSystem : BaseSystem<World, float>{
-
-    public MovementSystem(World world) : base(world) {}
-    
-    [Query] 
-    // [All<...>, Any<...>, None<...>] to filter
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void MoveEntity([Data] ref float time, ref Position pos, ref Velocity vel)  
-    {
-        pos.X += time * vel.X;
-        pos.Y += time * vel.Y;
-    }
+[Query] 
+// [All<...>, Any<...>, None<...>] to filter
+[MethodImpl(MethodImplOptions.AggressiveInlining)]
+public void MoveEntity([Data] ref float time, ref Position pos, ref Velocity vel)  
+{
+    pos.X += time * vel.X;
+    pos.Y += time * vel.Y;
 }
 ```
