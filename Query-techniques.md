@@ -28,7 +28,6 @@ Disadvantages:
 - Rather slow compared to other techniques, still fast though.
 - Enclosure copies probably.
 
-Example:
 ```csharp
 World.Query(in desc, (ref Position pos, ref Velocity vel) => {
    ...
