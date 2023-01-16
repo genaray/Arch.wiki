@@ -72,8 +72,8 @@ var refs = entity.Get<Transform, Movement>();
 The default Query API is easy to use and still very fast, perfect for fast prototyping and the most features of your game. However, sometimes you need even more power, that's where the high-performance queries kick in.
 
 ```csharp
-world.HPQuery<Struct,T0,T1...>(in queryDescription, ref myStruct);
-world.HPEQuery<Struct,T0,T1...>(in queryDescription, ref myEStruct);
+world.InlineQuery<Struct,T0,T1...>(in queryDescription, ref myStruct);
+world.InlineEntityQuery<Struct,T0,T1...>(in queryDescription, ref myEStruct);
 ```
 
 Those high-performance queries use an interface and its struct implementation. This allows the compiler to inline the method call which results in less address jumping and even faster iteration speed. Therefore you need to know two important interfaces and how to implement them.
@@ -101,7 +101,7 @@ public struct VelocityUpdate : IForEach<Position, Velocity> {
     }
 }
 
-world.HPQuery<VelocityUpdate, Position, Velocity>(in queryDescription);
+world.InlineQuery<VelocityUpdate, Position, Velocity>(in queryDescription);
 
 
 // Also possible with a struct reference
@@ -118,7 +118,7 @@ public struct VelocityUpdate : IForEach<Position, Velocity> {
 }
 
 var velUpdate = new VelocityUpdate();
-world.HPQuery<VelocityUpdate, Position, Velocity>(in queryDescription, ref velUpdate);
+world.InlineQuery<VelocityUpdate, Position, Velocity>(in queryDescription, ref velUpdate);
 Console.WriteLine(velUpdate.counter);
 ```
 
@@ -135,7 +135,7 @@ public struct VelocityUpdate : IForEachEntity<Position, Velocity> {
     }
 }
 
-world.HPEQuery<VelocityUpdate, Position, Velocity>(in queryDescription);  // <- Requires HPEQuery instead of HPQuery
+world.InlineEntityQuery<VelocityUpdate, Position, Velocity>(in queryDescription);  // <- Requires HPEQuery instead of HPQuery
 ```
 
 # Multithreading
@@ -154,8 +154,8 @@ The easiest ways to make use of that multithreading are the `Parallel` Query ove
 
 ```csharp
 world.ParallelQuery(in query, ...);
-world.HPParallelQuery(in query, ...);
-world.HPEParallelQuery(in query, ...);
+world.InlineParallelQuery(in query, ...);
+world.InlineParallelEntityQuery(in query, ...);
 ```
 
 Therefore you can easily just rewrite your queries like this.
