@@ -41,7 +41,7 @@ World.Query(in desc, (in Entity en, ref Position pos, ref Velocity vel) => {
 });
 ```
 
-## `World.InlineQuery`
+## `World.InlineQuery` ([InlineQuery Wiki](https://github.com/genaray/Arch/wiki/Performance-Features#highperformance-queries))
 
 Advantages:
 - Damn fast
@@ -63,7 +63,7 @@ public struct VelocityUpdate : IForEach<Position, Velocity> {
     }
 }
 
-world.InlineQuery<VelocityUpdate, Position, Velocity>(in queryDescription);
+world.InlineQuery<VelocityUpdate, Position, Velocity>(in queryDescription);  // You can also pass the struct instance with ref
 
 or
 
