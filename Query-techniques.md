@@ -9,7 +9,7 @@ There are currently 4 different query Apis that you can use as you wish.
 
 - `World.Query`
 - `World.InlineQuery`
-- Custom Enumretion
+- Custom Enumeration
 - Query generation using [Arch.Extended](https://github.com/genaray/Arch.Extended)
 
 We will leave out the parallel methods for the time being, since they do not represent a new type of query, but only supplement it with multithreading.
