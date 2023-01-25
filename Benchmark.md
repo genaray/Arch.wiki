@@ -1,13 +1,14 @@
 The current Benchmark tested a bunch of different iterations and access techniques. However, the most interesting one is the `QueryBenchmark`. 
-It tests `world.Query` against `world.HPQuery` and a `world.Query(in desc, (in Entity) => { entity.Get<T>... }` variant. 
+In the benchmark, a set of entities was iterated over using the framework to access their transform and velocity and calculate a new position each iteration.
+
+Their components looked like this:
 
 ```CSHARP
 public struct Transform{ float x; float y; float z; }
-public struct Velocity{ float x; float y; }
+public struct Velocity { float x; float y; float z; }
 ```
 
-The used structs are quite big, the smaller the components, the faster the query. However, I wanted to create a realistic approach and therefore used a combination of Transform and Velocity. 
-
+The following performance was achieved with Arch for the scenario under heavy load and different amount of entities. 
 
 # NET.7
 |            Method |  Amount |          Mean |         Error |      StdDev | CacheMisses/Op | Allocated |
