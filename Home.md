@@ -41,8 +41,8 @@ public class Game
 Just start with the quickstart guide to get a first insight into the API, from there you can freely decide where to move next :) 
 - https://github.com/genaray/Arch/wiki/Quickstart
 - https://github.com/genaray/Arch/wiki/Performance-Features
+- https://github.com/genaray/Arch/wiki/Utility-Features
 - https://github.com/genaray/Arch/wiki/Query-techniques
-- https://github.com/genaray/Arch/wiki/Advanced-usage
 
 # Roadmap
 
