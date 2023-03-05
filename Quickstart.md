@@ -17,7 +17,7 @@ Worlds are created and destroyed like this...
 
 ```csharp
 var world = World.Create();  // Create world
-world.TrimExcess();          // Can be called to unused memory, should NOT be called every frame
+world.TrimExcess();          // Frees unused memory, should NOT be called every frame
 World.Destroy(world);        // Destroy world
 
 or
