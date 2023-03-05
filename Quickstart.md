@@ -182,4 +182,4 @@ This is all you need to know, with this little knowledge you are already able to
 However, if you want to take a closer look at Arch and performance techniques : 
 
 - https://github.com/genaray/Arch/wiki/Performance-Features
-- https://github.com/genaray/Arch/wiki/Advanced-usage
+- https://github.com/genaray/Arch/wiki/Utility-Features
