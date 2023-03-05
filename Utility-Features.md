@@ -14,3 +14,27 @@ if(reference.IsAlive()) {
     var cmps = reference.Entity.Get(...);
 }     
 ```    
+
+# Command Buffers
+
+Entity creation, deletion, and structural changes can happen during a query or entity iteration.   
+Sometimes, however, it makes sense to record operations and later transfer them to the world.   
+For this reason, command buffers exist.
+
+```csharp
+var entity = world.Create<Transform, Rotation, int>();                                                               // Entity in world.
+var bufferedEntity = commandBuffer.Create(new ComponentType[] {typeof(Transform), typeof(Rotation), typeof(int) });  // Later also generic overloads to get rid of arrays. 
+        
+// Records operations on the existing entity.
+commandBuffer.Set(in entity, new Transform{ X = 20, Y = 20});
+commandBuffer.Add(in entity, new Ai());
+        
+// Records operations on the buffered entity. 
+commandBuffer.Set(in bufferedEntity, new Transform{ X = 20, Y = 20});
+commandBuffer.Add(in bufferedEntity, new Ai());
+
+// Transfers them into the world. 
+commandBuffer.Playback();
+```
+
+Buffers are threadsafe and very fast, perfect for such scenarios. They can and should always be reused! :) 
