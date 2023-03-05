@@ -16,8 +16,14 @@ Multiple worlds can be used in parallel, each instance and its entities are comp
 Worlds are created and destroyed like this...
 
 ```csharp
-var world = World.Create();
-World.Destroy(world);
+var world = World.Create();  // Create world
+world.TrimExcess();          // Can be called to unused memory, should NOT be called every frame
+World.Destroy(world);        // Destroy world
+
+or
+
+using var world = World.Create();  // World is disposable
+...
 ```
 
 There can be up to `2,147,483,647` with up to `2,147,483,647` entities each. 
