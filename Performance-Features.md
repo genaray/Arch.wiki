@@ -20,6 +20,19 @@ for(var index = 0; index < 1000000; index++)    // Create additional 1 mil entit
 // In total there now 1mil and 1k entities in that certain archetype. 
 ```
 
+# Bulk Query Operations
+
+For maximum performance, some operations can also be applied to a query, addressing all entities contained in the query and executing the operation in bulk. This has the advantage that it saves code and is incredibly efficient and fast.
+
+```csharp
+world.Destroy(in queryDesc);
+world.Add<T0,T1,...T25>(in queryDesc, ...);
+world.Remove<T0,T1...T25>(in queryDesc);
+world.Set<T0,T1...T25>(in queryDesc, ...);
+```
+
+This operation copies and processes the entities in the bulk, making it more cache efficient and perfect for scenarios where the same logic is applied to all entities.
+
 # Batched operations
 
 For complex games, it's pretty common to work on entities directly, especially when there are relations between entities.
