@@ -37,7 +37,7 @@ It is a simple struct with some metadata acting as a key to access and manage it
 public readonly struct Entity : IEquatable<Entity> {
         
     public readonly int Id;          // Its id/key in the world
-    public readonly int WorldId;    // The world the entity lives in ( can be removed with PURE_ECS ) 
+    public readonly int WorldId;    // The world the entity lives in ( can be removed with #define PURE_ECS ) 
     ....
 }
 ```
@@ -61,7 +61,7 @@ world.Destroy(in entity);
 Components are data assigned to your entity. With them you define how an entity looks and behaves, they define the game logic with pure data.   
 It's recommended to use struct components since they offer better speed. 
 
-To ease writing code, you can access the entity directly to modify its components or to check its metadata.  
+To ease writing code, you can access the entity directly to modify its components or to check its metadata. You can also access the world which mirrors the same API.
 Let's take a look at the most important methods. 
 
 ```csharp
@@ -112,11 +112,10 @@ This is performed by using the world ( remember, it manages your created entitie
 
 ```csharp
 // Define a description of which entities you want to query
-var query = new QueryDescription {
-    All = new ComponentType[]{ typeof(Position), typeof(Velocity) },   // Should have all specified components
-    Any = new ComponentType[]{ typeof(Player), typeof(Projectile) },   // Should have any of those
-    None = new ComponentType[]{ typeof(AI) }                           // Should have none of those
-};
+var query = new QueryDescription().    
+            WithAll<Position,Velocity>().      // Should have all specified components
+            WithAny<Player,Projectile>().      // Should have any of those
+            WithNone<AI>();                    // Should have none of those
 
 // Execute the query
 world.Query(in query, (in Entity entity) => { /* Do something */ });
@@ -147,6 +146,7 @@ var filteredEntities = new List<Entity>();
 var filteredArchetypes = new List<Archetype>();
 var filteredChunks = new List<Chunk>();
 
+world.CountEntities(query);                                             // Counts amount of entities fitting the query and returns the amount
 world.GetEntities(query, filteredEntities);                             // Fills all fitting entities into the passed list
 world.GetArchetypes(query, filteredArchetypes);                         // Fills all fitting archetypes into the list
 world.GetChunks(query, filteredChunks);                                 // Fills all fitting chunks into the list 
@@ -164,8 +164,11 @@ They might save you time and code.
 foreach(ref var archetype in world){ /** LOGIC **/ }
 foreach(ref var chunk in archetype){ /** LOGIC **/ }
 
+foreach(ref var chunk in myQuery){ /** LOGIC **/ }                             // Automatically loops over all chunks fitting the query ( same as myQuery.GetChunkIterator())
 foreach(ref var archetype in myQuery.GetArchetypeIterator()){ /** LOGIC **/ }  // Automatically loops over all archetypes fitting the query. 
 foreach(ref var chunk in myQuery.GetChunkIterator()){ /** LOGIC **/ }          // Automatically loops over all chunks fitting the query. 
+
+foreach(var index in someChunk){}  // Automatically loops over all valid entities inside the chunk
 ```
 
 If you do not want to use the high-level queries you can make use of those enumerators. They are great to implement more low-level like iteration techniques over your entities and components.
