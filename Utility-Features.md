@@ -1,6 +1,6 @@
 # Non-Generic API
 
-Almost every generic API has a type-based alternative. This can be used in cases where the types are not known at compile time. However, these APIS are somewhat slower than their generic variant. The different variants can be mixed as well. All the `Entity`-API is also mirrored by the `World`. 
+Almost every generic API has a type-based alternative. This can be used in cases where the types are not known at compile time. However, these APIS are somewhat slower than their generic variant and might also generate garbage. The different variants can be mixed as well. All the `Entity`-API is also mirrored by the `World`. 
 
 ```csharp
 // Create an entity by an array of components instead of generics
