@@ -16,7 +16,7 @@ entity.GetRange(in List<Type> componenTypes);          // Get ref to a list of c
 entity.Set(in object cmp);                             // Set component
 entity.SetRange(in List<object> components);           // Set multiple components
 entity.Has(in Type cmpType);                           // Checks if type of component exists on the entity
-entity.Has(in List<Type> componentTypes);              // Checks if types exists on entity
+entity.HasRange(in List<Type> componentTypes);         // Checks if types exists on entity
 ```
 
 # Entity References
