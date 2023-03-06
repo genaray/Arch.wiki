@@ -1,3 +1,24 @@
+# Non-Generic API
+
+Almost every generic API has a type-based alternative. This can be used in cases where the types are not known at compile time. However, these APIS are somewhat slower than their generic variant. The different variants can be mixed as well. All the `Entity`-API is also mirrored by the `World`. 
+
+```csharp
+// Create an entity by an array of components instead of generics
+var archetype = new ComponentType[]{ typeof(Position), typeof(Velocity), ... };
+var entity = world.Create(archetype);
+
+entity.Add(in object cmp);                             // Adds a component to an entity, non generic
+entity.AddRange(in List<object> components);           // Adds a list of components to an entity
+entity.Remove(in Type cmpType);                        // Remove a component
+entity.RemoveRange(in List<Type> componentTypes);      // Remove a list of components
+entity.Get(in Type cmpType);                           // Get ref to a component
+entity.GetRange(in List<Type> componenTypes);          // Get ref to a list of components
+entity.Set(in object cmp);                             // Set component
+entity.SetRange(in List<object> components);           // Set multiple components
+entity.Has(in Type cmpType);                           // Checks if type of component exists on the entity
+entity.Has(in List<Type> componentTypes);              // Checks if types exists on entity
+```
+
 # Entity References
 
 In some cases, you may want to reference entities among themselves.
