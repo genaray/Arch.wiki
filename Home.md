@@ -27,7 +27,7 @@ public class Game
             world.Create(new Position{ X = 0, Y = 0}, new Velocity{ Dx = 1, Dy = 1});
         
         // Query and modify entities ( There are also alternatives without lambdas ;) ) 
-        var query = new QueryDescription{ All = new ComponentType[]{ typeof(Position), typeof(Velocity) } }; // Targets entities with Position AND Velocity.
+        var query = new QueryDescription().WithAll<Position,Velocity>(); // Targets entities with Position AND Velocity.
         world.Query(in query, (ref Position pos, ref Velocity vel) => {
             pos.X += vel.Dx;
             pos.Y += vel.Dy;
