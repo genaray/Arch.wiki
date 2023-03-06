@@ -8,16 +8,22 @@ var archetype = new ComponentType[]{ typeof(Position), typeof(Velocity), ... };
 var entity = world.Create(archetype);
 
 entity.Add(in object cmp);                             // Adds a component to an entity, non generic
+entity.AddRange(in object[] components);               // Adds a list of components to an entity
 entity.AddRange(in List<object> components);           // Adds a list of components to an entity
 entity.Remove(in Type cmpType);                        // Remove a component
+entity.RemoveRange(in Type[] componentTypes);          // Remove a list of components
 entity.RemoveRange(in List<Type> componentTypes);      // Remove a list of components
 entity.Get(in Type cmpType);                           // Get ref to a component
+entity.GetRange(in Type[] componenTypes);              // Get ref to a list of components
 entity.GetRange(in List<Type> componenTypes);          // Get ref to a list of components
 entity.Set(in object cmp);                             // Set component
+entity.SetRange(in object[] components);               // Set multiple components
 entity.SetRange(in List<object> components);           // Set multiple components
 entity.Has(in Type cmpType);                           // Checks if type of component exists on the entity
+entity.HasRange(in Type[] componentTypes);             // Checks if types exists on entity
 entity.HasRange(in List<Type> componentTypes);         // Checks if types exists on entity
 ```
+> You really should favor the generic variants... 
 
 # Entity References
 
