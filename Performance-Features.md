@@ -252,7 +252,14 @@ Follow these for hot paths and performance-critical code, otherwise you are free
 To avoid allocations and benefit from perfect compile time static speed, you should always use the generic Apis if possible. 
 They are as fast as it gets. 
 
-Also you should use the source generator if possible, custom enumeration or the inline queries. 
+```csharp
+e.g.
+entity.Set<Position, Velocity>(new Position(), new Velocity());
+instead of 
+entity.SetRange(new Position(), new Velocity()); // This is slower and should only be used if the types are not known compile time.
+```
+
+Also you should use the source generator if possible, custom enumeration or inline queries. 
 These also give you a good performance boost.
 
 More about this here: https://github.com/genaray/Arch/wiki/Query-techniques
