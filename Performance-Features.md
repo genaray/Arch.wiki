@@ -247,6 +247,16 @@ world.Query(in desc, static (in Entity en, ...) -> {
 Let's talk about some tips for getting the most out of this ECS framework.
 Follow these for hot paths and performance-critical code, otherwise you are free to do whatever you want.
 
+## Generic API & InlineQuery
+
+To avoid allocations and benefit from perfect compile time static speed, you should always use the generic Apis if possible. 
+They are as fast as it gets. 
+
+Also you should use the source generator if possible, custom enumeration or the inline queries. 
+These also give you a good performance boost.
+
+More about this here: https://github.com/genaray/Arch/wiki/Query-techniques
+
 ## Entity Size
 
 Keep your entities as small as possible, their components should only hold the bare minimum. Remove unnecessary fields and try to outsource common values. The smaller your entity is in terms of byte size, the faster your systems will run.  
