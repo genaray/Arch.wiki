@@ -242,7 +242,7 @@ world.Query(in desc, static (in Entity en, ...) -> {
 });
 ```
 
-# Arch - Unsafe version
+# Arch.Unsafe
 
 The main version of Arch uses secure and managed Arch code. However, this has some slight drawbacks, for example the internal associated arrays are still haunted by C#'s garbage collection.
 
