@@ -242,6 +242,17 @@ world.Query(in desc, static (in Entity en, ...) -> {
 });
 ```
 
+# Arch - Unsafe version
+
+The main version of Arch uses secure and managed Arch code. However, this has some slight drawbacks, for example the internal associated arrays are still haunted by C#'s garbage collection.
+
+To escape the GC beast there is an extra branch. On this branch the most important internals of Arch are written in unsafe C#, using native memory for entities and components. This removes them from the GC's influence and partially improves long-term performance.
+
+Unmanaged components are stored in native memory, managed structs and classes are still stored in traditional gc controlled data structures.
+Thus, this version combines the best of both worlds.
+
+https://github.com/genaray/Arch/tree/feature/unsafe
+
 # Performance tipps 
 
 Let's talk about some tips for getting the most out of this ECS framework.
