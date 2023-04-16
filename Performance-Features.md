@@ -7,7 +7,7 @@ Arch provides several features, especially in those cases.
 Arch supports bulk adding of entities, this is incredibly fast since it allows us to allocate enough space for a certain set of entities in one go. This reservation happens on top of the already existing entities in an archetype. You only need to reserve space once and then it will be filled later or sooner. 
 
 ```csharp
-var archetype = new []{ typeof(Position), typeof(Velocity) };
+var archetype = new ComponentType[]{ typeof(Position), typeof(Velocity) };
 
 // Create 1k entities
 for(var index = 0; index < 1000; index++)
@@ -48,11 +48,11 @@ entity.Remove<T0...T9>();
 
 // World overloads
 world.Create<T0...T9>(...);
-world.Set<T0...T9>(in entity);
-world.Get<T0...T9>(in entity);
-world.Has<T0...T9>(in entity);
-world.Add<T0...T9>(in entity);
-world.Remove<T0...T9>(in entity);
+world.Set<T0...T9>(entity);
+world.Get<T0...T9>(entity);
+world.Has<T0...T9>(entity);
+world.Add<T0...T9>(entity);
+world.Remove<T0...T9>(entity);
 
 // Archetype overloads
 archetype.Set<T0...T9>(ref Slot slot);
@@ -60,8 +60,8 @@ archetype.Get<T0...T9>(ref Slot slot);
 archetype.Has<T0...T9>();
 
 // Chunk overloads
-chunk.Set<T0...T9>(in index);
-chunk.Get<T0...T9>(in index);
+chunk.Set<T0...T9>(index);
+chunk.Get<T0...T9>(index);
 chunk.Has<T0...T9>();
 ```
 
@@ -196,11 +196,10 @@ public struct VelocityUpdate : IChunkJob{
 
    public void Execute(int index, ref Chunk chunk) {
       
-      var size = chunk.Size;
-      var transforms = chunk.GetArray<Transform>();
-      var velocities = velocity.GetArray<Velocity>();
+      var transforms = chunk.GetSpan<Transform>();
+      var velocities = velocity.GetSpan<Velocity>();
 
-      for(var index = 0; index < size; index++){
+      foreach(var index in chunk){
 
          var transform = transforms[index];
          ...
@@ -237,7 +236,7 @@ Must be rewritten to this...
 public static World world;
 world.Query(in desc, static (in Entity en, ...) -> {
 
-   var references = world.Get<Transform, Velocity>(in en);
+   var references = world.Get<Transform, Velocity>(en);
    ...
 });
 ```
