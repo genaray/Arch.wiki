@@ -8,11 +8,11 @@ An archetype manages all entities with a common set of components. Like the worl
 
 ```csharp
 // Creates one entity, one archetype where all entities with Position and Velocity will be stored
-var archetype = new []{ typeof(Position), typeof(Velocity) };
+var archetype = new ComponentType[]{ typeof(Position), typeof(Velocity) };
 var entity = world.Create(archetype);                            
 
 // Creates another entity, another archetype where all entities with Position, Velocity AND Rotation will be stored
-var secondArchetype = new []{ typeof(Position), typeof(Velocity), typeof(Rotation) } ; 
+var secondArchetype = new ComponentType[]{ typeof(Position), typeof(Velocity), typeof(Rotation) } ; 
 var secondEntity = world.Create(secondArchetype);
 ```
 
@@ -69,12 +69,10 @@ Let's take a look at how the `world.Query` methods are implemented using that ra
 public void Query(in QueryDescription queryDescription, ForEach forEntity)
 {
     var query = Query(in queryDescription);
-    foreach (ref var chunk in query.GetChunkIterator())
+    foreach (ref var chunk in query)
     {
-        var chunkSize = chunk.Size;
-        ref var entityFirstElement = ref ArrayExtensions.DangerousGetReference(chunk.Entities);
-
-        for (var entityIndex = 0; entityIndex < chunkSize; entityIndex++)
+        ref var entityFirstElement = ref chunk.Entity(0);
+        foreach(var index in chunk)
         {
             ref readonly var entity = ref Unsafe.Add(ref entityFirstElement, entityIndex);
             forEntity(entity);
@@ -89,10 +87,10 @@ Let's look at a small example of how you could utilize those features.
 Let's say we want to iterate over every second entity with a `Position` component since we don't wanna update ALL of them every tick. Well, you could do this easily like this e.g.
 
 ```csharp
-var queryDesc = new QueryDescription{ All = { typeof(Position) }};
+var queryDesc = new QueryDescription().WithAll<Position>();
 var query = world.Query(in queryDesc); // Get all chunks for entities with a position component
 
-foreach(ref var chunk in query.GetChunkIterator()){
+foreach(ref var chunk in query){
 
     // Acess the position component array and loop over each position
     var positions = chunk.GetArray<Position>();
