@@ -1,6 +1,6 @@
 # Manual component registration
 
-Unfortunately, C# has some limitations when it comes to determining byte sizes of generic or managed structs and classen. Therefore it can often happen that an error is thrown when trying to use a component.
+Unfortunately, C# has some limitations when it comes to determining byte sizes of generic or managed structs and classes. Therefore it can often happen that an error is thrown when trying to use a component.
 
 To work around such errors, the user can register components himself.
 
