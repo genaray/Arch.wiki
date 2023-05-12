@@ -1,3 +1,20 @@
+# Manual component registration
+
+Unfortunately, C# has some limitations when it comes to determining byte sizes of generic or managed structs and classen. Therefore it can often happen that an error is thrown when trying to use a component.
+
+To work around such errors, the user can register components himself.
+
+```csharp
+public struct ManagedStruct{ public List<int> SomeInts{ get; set; } }
+
+// Register
+var componentType = new ComponentType(ComponentRegistry.Size-1, typeof(ManagedStruct), 8, false); // 8 = Size in bytes of the managed struct.
+ComponentRegistry.Add(componentType);
+
+// Use
+var entity = world.Create(new ManagedStruct());
+```
+
 # Non-Generic API
 
 Almost every generic API has a type-based alternative. This can be used in cases where the types are not known at compile time. However, these APIS are somewhat slower than their generic variant and might also generate garbage. The different variants can be mixed as well. All the `Entity`-API is also mirrored by the `World`. 
