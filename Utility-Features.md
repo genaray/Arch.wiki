@@ -59,6 +59,22 @@ if(reference.IsAlive()) {
 }     
 ```    
 
+# Events
+
+Events are awesome, you can easily and efficiently hack into the API and execute logic when an entity is created, destroyed or modified. Arch supports this, but since not everyone wants this (because it affects efficiency somewhat), it is hidden behind a preprocessor flag.
+You can enable events with the "#define EVENTS" flag and an Arch fork.
+
+```csharp
+#define EVENTS
+
+world.SubscribeEntityCreated((in Entity entity) => ...);    // Listen for entity creation events
+world.SubscribeEntityDestroyed((in Entity entity) => ...);  // Listen for entity destruction events
+
+world.SubscribeComponentAdded((in Entity entity, ref Position _) => ...);    // Listen for newly added components
+world.SubscribeComponentSet((in Entity entity, ref Position _) => ...);      // Listen for newly set components
+world.SubscribeComponentRemoved((in Entity entity, ref Position _) => ...);  // Listen for newly removed components
+```
+
 # Command Buffers
 
 Entity creation, deletion, and structural changes can happen during a query or entity iteration.   
