@@ -20,3 +20,5 @@ Also it is possible to use Arch in [Godot](https://godotengine.org/), how to do 
 It is also possible to integrate Arch with [Unity](https://unity.com/). Unity's ECS has a better Unity integration, but Arch offers other advantages. 
 
 Unfortunately there is no example project yet, but the integration is relatively easy. All you have to do is build Arch as a DLL and add it to the Unity project. And you are ready to go!
+
+[This](https://github.com/decentraland/unity-explorer) unity project uses arch, take a look at it!
