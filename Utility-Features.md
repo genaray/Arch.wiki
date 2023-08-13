@@ -11,6 +11,9 @@ public struct ManagedStruct{ public List<int> SomeInts{ get; set; } }
 var componentType = new ComponentType(ComponentRegistry.Size-1, typeof(ManagedStruct), 8, false); // 8 = Size in bytes of the managed struct.
 ComponentRegistry.Add(componentType);
 
+// Or
+ComponentRegistry.Add<ManagedStruct>();
+
 // Use
 var entity = world.Create(new ManagedStruct());
 ```
