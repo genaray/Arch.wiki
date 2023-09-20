@@ -95,7 +95,7 @@ public interface IForEach<T0...T10>{
     void Update(ref T0 t0, ref T1 t1, ... ref T10 t10);
 }
 
-public interface IForEachEntity<T0...T10>{
+public interface IForEachWithEntity<T0...T10>{
     void Update(in Entity entity, ref T0 t0, ref T1 t1, ... ref T10 t10);
 }
 
@@ -137,7 +137,7 @@ Console.WriteLine(velUpdate.counter);
 That's all, pretty cool right? However, in some cases, you may also need a direct reference to the entity itself. In this case there's the `IForEachEntity` interface that is required.
 
 ```csharp
-public struct VelocityUpdate : IForEachEntity<Position, Velocity> {
+public struct VelocityUpdate : IForEachWithEntity<Position, Velocity> {
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Update(in Entity entity, ref Position pos, ref Velocity vel) { 
