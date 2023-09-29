@@ -126,6 +126,7 @@ world.Query(in query, (ref Position pos, ref Velocity vel) => {
     pos.Y += vel.Dy;
 });
 ```
+> Entity creation, destruction, and structural changes are potentially possible in a query but depending on how, this can lead to [problems](https://github.com/genaray/Arch/wiki/Utility-Features#command-buffers). 
 
 In the example above we want to move our entities based on their `Position` and `Velocity` components. 
 To perform this operation we need to iterate over all entities having both a `Position` and `Velocity` component (`All`). We also want that our entity either is a `Player` or a `Projectile` (`Any`). However, we do not want to iterate and perform that calculation on entities that are controlled by an `AI` (`None`).  
@@ -135,7 +136,6 @@ The `world.Query` method then smartly searches for entities having both a `Posit
 Besides `All`, `Any`, and `None`, `QueryDescription` can also target an exclusive set of components via `Exclusive`. If that's set, it will ignore `All`, `Any`, and `None` and only target entities with an exactly defined set of components. It's also important to know that there are multiple different overloads to perform such a query.
 
 > The less you query in terms of components and the size of components... the faster the query is!
-> Entity creation, destruction, and structural changes are potentially possible in a query but depending on can lead to problems.
 
 ```csharp
 
