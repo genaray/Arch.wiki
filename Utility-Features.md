@@ -83,6 +83,7 @@ world.SubscribeComponentRemoved((in Entity entity, ref Position _) => ...);  // 
 Entity creation, deletion, and structural changes can potentially happen during a query or entity iteration. 
 However, one must be careful about this, changes to entities during a query can easily lead to unexpected behavior. A destruction or structural change leads to a copy to another archetype and the current slot is replaced by another entity. This must always be expected. Depending on when and how you perform these operations in a query, this can lead to problems or not be noticed at all.
 
+The are several ways to bypass the problem mentioned above, like [custom enumeration or source-generated querys](https://github.com/genaray/Arch/wiki/Query-techniques).
 Sometimes, it makes sense to record operations and later transfer them to the world.   
 For this reason, command buffers exist.
 
