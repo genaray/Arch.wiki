@@ -93,6 +93,7 @@ if(entity.Has<Position>())                        // Make sure that entity has a
 entity.Remove<Velocity>();                         // Removes a velocity component and moves it to a new archetype.
 entity.Add<Velocity>(new Velocity{ X = 1, Y = 1);  // Adds a velocity component and moves the entity back to the previous archetype. 
 ```
+> Ensuring the presence or absence of a component is often important. Not doing so can lead to undefined behavior. 
 
 It's important to mention that their generic overloads for each of the calls above are way more performant since they batch the operations.
 
