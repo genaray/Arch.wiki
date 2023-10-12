@@ -43,7 +43,8 @@ entity.Has(in Type cmpType);                           // Checks if type of comp
 entity.HasRange(in Type[] componentTypes);             // Checks if types exists on entity
 entity.HasRange(in List<Type> componentTypes);         // Checks if types exists on entity
 ```
-> You really should favor the generic variants... 
+> [!NOTE]
+> The generic variants are faster and more efficient, you should favor those whenever possible!
 
 # Entity References
 
