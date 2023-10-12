@@ -93,6 +93,7 @@ if(entity.Has<Position>())                        // Make sure that entity has a
 entity.Remove<Velocity>();                         // Removes a velocity component and moves it to a new archetype.
 entity.Add<Velocity>(new Velocity{ X = 1, Y = 1);  // Adds a velocity component and moves the entity back to the previous archetype. 
 ```
+> [!WARNING] 
 > Ensuring the presence or absence of a component is often important. Not doing so can lead to undefined behavior. 
 
 It's important to mention that their generic overloads for each of the calls above are way more performant since they batch the operations.
@@ -127,6 +128,7 @@ world.Query(in query, (ref Position pos, ref Velocity vel) => {
     pos.Y += vel.Dy;
 });
 ```
+> [!WARNING] 
 > Entity creation, destruction, and structural changes are potentially possible in a query but depending on how, this can lead to [problems](https://github.com/genaray/Arch/wiki/Utility-Features#command-buffers). 
 
 In the example above we want to move our entities based on their `Position` and `Velocity` components. 
@@ -135,8 +137,6 @@ To perform this operation we need to iterate over all entities having both a `Po
 The `world.Query` method then smartly searches for entities having both a `Position` and `Velocity`, either a `Player` or `Projectile`, and no `AI` component and executes the defined logic for all of those fitting entities. 
 
 Besides `All`, `Any`, and `None`, `QueryDescription` can also target an exclusive set of components via `Exclusive`. If that's set, it will ignore `All`, `Any`, and `None` and only target entities with an exactly defined set of components. It's also important to know that there are multiple different overloads to perform such a query.
-
-> The less you query in terms of components and the size of components... the faster the query is!
 
 ```csharp
 
@@ -154,6 +154,8 @@ world.GetEntities(query, filteredEntities);                             // Fills
 world.GetArchetypes(query, filteredArchetypes);                         // Fills all fitting archetypes into the list
 world.GetChunks(query, filteredChunks);                                 // Fills all fitting chunks into the list 
 ```
+> [!NOTE]
+> The less you query in terms of components and the size of components... the faster the query is!
 
 Archetypes and Chunks are internal structures of the world and store entities with the same component types. You will mostly never use them directly, therefore more on them later. 
 
