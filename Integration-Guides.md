@@ -27,4 +27,4 @@ Unfortunately there is no example project yet, but the integration is relatively
 
 Arch can also be used with the [Stride engine](https://www.stride3d.net/). This is also a relatively new player and an alternative to Unity or Godot. If you don't know it yet, check it out! 
 
-The integration there is also relatively easy, you can use [this project](https://github.com/Doprez/stride-arch-ecs#add-arch-components-in-strides-editor) as a guide.
+The integration there is also relatively easy, you can use [this project](https://github.com/Doprez/stride-arch-ecs#add-arch-components-in-strides-editor) as a guide. Best of all, this example already has a system and entity debugger! 
