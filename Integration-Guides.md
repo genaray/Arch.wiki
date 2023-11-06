@@ -22,3 +22,9 @@ It is also possible to integrate Arch with [Unity](https://unity.com/). Unity's 
 Unfortunately there is no example project yet, but the integration is relatively easy. All you have to do is build Arch as a DLL and add it to the Unity project. And you are ready to go!
 
 [This](https://github.com/decentraland/unity-explorer) unity project uses arch, take a look at it!
+
+# Stride
+
+Arch can also be used with the [Stride engine](https://www.stride3d.net/). This is also a relatively new player and an alternative to Unity or Godot. If you don't know it yet, check it out! 
+
+The integration there is also relatively easy, you can use [this project](https://github.com/Doprez/stride-arch-ecs#add-arch-components-in-strides-editor) as a guide.
