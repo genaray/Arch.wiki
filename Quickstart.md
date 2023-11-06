@@ -120,7 +120,7 @@ var query = new QueryDescription().
             WithNone<AI>();                    // Should have none of those
 
 // Execute the query
-world.Query(in query, (in Entity entity) => { /* Do something */ });
+world.Query(in query, (Entity entity) => { /* Do something */ });
 
 // Execute the query and modify components in the same step, up to 10 generic components at the same time. 
 world.Query(in query, (ref Position pos, ref Velocity vel) => {
@@ -141,9 +141,9 @@ Besides `All`, `Any`, and `None`, `QueryDescription` can also target an exclusiv
 ```csharp
 
 world.Query(in query);                                                   // Returns a query which can be iterated over manually
-world.Query(in query, (in Entity entity) => {});                                     // Passes the fitting entity
+world.Query(in query, (Entity entity) => {});                            // Passes the fitting entity
 world.Query(in query, (ref T1 t1, T2 t2, ...) => {})                     // Passes the defined components of the fitting entity, up to 10 components
-world.Query(in query, (in Entity en, ref T1 t1, ref T2 t2, ...) => {})   // Passed the fitting entity and its defined components, up to 10 components 
+world.Query(in query, (Entity en, ref T1 t1, ref T2 t2, ...) => {})      // Passed the fitting entity and its defined components, up to 10 components 
 
 var filteredEntities = new List<Entity>();
 var filteredArchetypes = new List<Archetype>();
