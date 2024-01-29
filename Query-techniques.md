@@ -84,7 +84,7 @@ Disadvantages:
 - Bad for prototypes or fast coding
 
 ```csharp
-var query = World.Query(in desc);
+var query = world.Query(in desc);
 foreach(ref var chunk in query.GetChunkIterator())
 {
    var references = chunk.GetFirst<Position, Velocity>;  // chunk.GetArray, chunk.GetSpan...
@@ -93,8 +93,8 @@ foreach(ref var chunk in query.GetChunkIterator())
        ref var pos = ref Unsafe.Add(ref references.t0, entity);   // Get fitting component for each entity/row
        ref var vel = ref Unsafe.Add(ref references.t1, entity);
 
-       pos.X += vel.X;
-       pos.Y += vel.Y;
+       pos.X += vel.Dx;
+       pos.Y += vel.Dy;
    }
 }
 ```
