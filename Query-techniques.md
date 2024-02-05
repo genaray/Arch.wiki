@@ -98,6 +98,8 @@ foreach(ref var chunk in query.GetChunkIterator())
    }
 }
 ```
+> [!NOTE] 
+> The syntax differs slightly for .Net Standard, where it is `.t0.Value`.
 
 # Query generation using [Arch.Extended](https://github.com/genaray/Arch.Extended)
 
