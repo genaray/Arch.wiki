@@ -93,15 +93,15 @@ var entity = world.Create<Transform, Rotation, int>();                          
 var bufferedEntity = commandBuffer.Create(new ComponentType[] {typeof(Transform), typeof(Rotation), typeof(int) });  // Later also generic overloads to get rid of arrays. 
         
 // Records operations on the existing entity.
-commandBuffer.Set(in entity, new Transform{ X = 20, Y = 20});
-commandBuffer.Add(in entity, new Ai());
+commandBuffer.Set(entity, new Transform{ X = 20, Y = 20});
+commandBuffer.Add(entity, new Ai());
         
 // Records operations on the buffered entity. 
-commandBuffer.Set(in bufferedEntity, new Transform{ X = 20, Y = 20});
-commandBuffer.Add(in bufferedEntity, new Ai());
+commandBuffer.Set(bufferedEntity, new Transform{ X = 20, Y = 20});
+commandBuffer.Add(bufferedEntity, new Ai());
 
-// Transfers them into the world. 
-commandBuffer.Playback();
+// Transfers them into the world and deletes all recorded commands afterwards. 
+commandBuffer.Playback(world, dispose = true);
 ```
 
 Buffers are threadsafe and very fast, perfect for such scenarios. They can and should always be reused! :) 
