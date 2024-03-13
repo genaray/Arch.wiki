@@ -158,8 +158,21 @@ Arch uses a self-written and alloc-free [JobScheduler](https://github.com/genara
 Before you can use those features you need to create an instance of the `JobScheduler`, this creates a singleton that the `World` will use. 
 
 ```csharp
-var jobScheduler = new JobScheduler.JobScheduler("WorkerThread", threadAmountOptional);  // Is required to be initialized somewhere in your project
-jobScheduler.Dispose();  // Once you exit your game/app
+
+// Create Scheduler and assign it to world
+_jobScheduler = new(
+new JobScheduler.Config
+{
+  ThreadPrefixName = "Arch.Samples",
+  ThreadCount = 0,                           // 0 = Determine at runtime
+  MaxExpectedConcurrentJobs = 64,
+  StrictAllocationMode = false,
+}
+);
+_world.SharedJobScheduler = _jobScheduler;
+
+// To dispose the JobScheduler at the end of the lifecycle.
+_jobScheduler.Dispose();
 ```
 
 The easiest ways to make use of that multithreading are the `Parallel` Query overloads. The syntax is the same as the normal Query methods you already know. 
@@ -168,6 +181,8 @@ The easiest ways to make use of that multithreading are the `Parallel` Query ove
 world.ParallelQuery(in query, ...);
 world.InlineParallelQuery(in query, ...);
 world.InlineParallelEntityQuery(in query, ...);
+world.InlineParallelChunkQuery(in query, ...);
+world.ScheduleInlineParallelChunkQuery(in query, ...); 
 ```
 
 Therefore you can easily just rewrite your queries like this.
@@ -194,7 +209,7 @@ An alternative to those high-level queries is the `IChunkJob` interface which ca
 
 public struct VelocityUpdate : IChunkJob{
 
-   public void Execute(int index, ref Chunk chunk) {
+   public void Execute(ref Chunk chunk) {
       
       var transforms = chunk.GetSpan<Transform>();
       var velocities = velocity.GetSpan<Velocity>();
